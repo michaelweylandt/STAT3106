@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="dcterms.date" content="2026-09-08">
+<meta name="dcterms.date" content="2026-11-30">
 <title>Notes for Lecture #21: Unit IV. Neural Methods: A Convoluted Approach to Computer Vision – STAT 3106</title>
 <style>
 /* Default styles provided by pandoc.
@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -136,24 +171,32 @@ window.Quarto = {
       </div> <!-- /container-fluid -->
     </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#stylized-facts-about-images" id="toc-stylized-facts-about-images" class="nav-link active" data-scroll-target="#stylized-facts-about-images">Stylized Facts About Images</a></li>
+  <li><a href="#training-data" id="toc-training-data" class="nav-link" data-scroll-target="#training-data">Training Data</a></li>
+  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">Architecture</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/notes21.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/notes21.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
 <h1 class="title">Notes for Lecture #21: Unit IV. Neural Methods: A Convoluted Approach to Computer Vision</h1>
 </div>
 
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-right">
 
     
     <div>
     <div class="quarto-title-meta-heading">Last Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 8, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -164,15 +207,157 @@ window.Quarto = {
 
 </header><div style="display: none;">
 <p><span class="math display">\[
-$\newcommand{\R}{\mathbb{R}} \newcommand{\E}{\mathbb{E}} \newcommand{\V}{\mathbb{V}} \newcommand{\P}{\mathbb{P}} \newcommand{\C}{\mathbb{C}} \newcommand{\bbeta}{\mathbb{\beta}} \newcommand{\bone}{\mathbf{1}} \newcommand{\bzero}{\mathbf{0}} \newcommand{\ba}{\mathbf{a}} \newcommand{\bb}{\mathbf{b}} \newcommand{\bc}{\mathbf{c}} \newcommand{\bv}{\mathbf{v}} \newcommand{\br}{\mathbf{r}} \newcommand{\bw}{\mathbf{w}} \newcommand{\bx}{\mathbf{x}} \newcommand{\by}{\mathbf{y}} \newcommand{\bz}{\mathbf{z}} \newcommand{\bX}{\mathbf{X}} \newcommand{\bA}{\mathbf{A}} \newcommand{\bB}{\mathbf{B}} \newcommand{\bC}{\mathbf{C}} \newcommand{\bD}{\mathbf{D}} \newcommand{\bu}{\mathbf{u}} \newcommand{\bU}{\mathbf{U}} \newcommand{\bV}{\mathbf{V}} \newcommand{\bI}{\mathbf{I}} \newcommand{\bH}{\mathbf{H}} \newcommand{\bW}{\mathbf{W}} \newcommand{\bK}{\mathbf{K}} \newcommand{\bR}{\mathbf{R}} \newcommand{\argmin}{\text{arg\,min}} \newcommand{\argmax}{\text{arg\,max}} \newcommand{\MSE}{\text{MSE}} \newcommand{\Fcal}{\mathcal{F}} \newcommand{\Dcal}{\mathcal{D}} \newcommand{\Ycal}{\mathcal{Y}} \newcommand{\Ocal}{\mathcal{O}} \newcommand{\bv}{\mathbf{v}} \newcommand{\Tr}{\text{Tr}}
+$\newcommand{\Xcal}{\mathcal{X}}\newcommand{\R}{\mathbb{R}} \newcommand{\E}{\mathbb{E}} \newcommand{\V}{\mathbb{V}} \newcommand{\P}{\mathbb{P}} \newcommand{\C}{\mathbb{C}} \newcommand{\bbeta}{\mathbb{\beta}} \newcommand{\bone}{\mathbf{1}} \newcommand{\bzero}{\mathbf{0}} \newcommand{\ba}{\mathbf{a}} \newcommand{\bb}{\mathbf{b}} \newcommand{\bc}{\mathbf{c}} \newcommand{\bv}{\mathbf{v}} \newcommand{\br}{\mathbf{r}} \newcommand{\bw}{\mathbf{w}} \newcommand{\bx}{\mathbf{x}} \newcommand{\by}{\mathbf{y}} \newcommand{\bz}{\mathbf{z}} \newcommand{\bX}{\mathbf{X}} \newcommand{\bA}{\mathbf{A}} \newcommand{\bB}{\mathbf{B}} \newcommand{\bC}{\mathbf{C}} \newcommand{\bD}{\mathbf{D}} \newcommand{\bu}{\mathbf{u}} \newcommand{\bU}{\mathbf{U}} \newcommand{\bV}{\mathbf{V}} \newcommand{\bI}{\mathbf{I}} \newcommand{\bH}{\mathbf{H}} \newcommand{\bW}{\mathbf{W}} \newcommand{\bK}{\mathbf{K}} \newcommand{\bR}{\mathbf{R}} \newcommand{\argmin}{\text{arg\,min}} \newcommand{\argmax}{\text{arg\,max}} \newcommand{\MSE}{\text{MSE}} \newcommand{\Fcal}{\mathcal{F}} \newcommand{\Dcal}{\mathcal{D}} \newcommand{\Ycal}{\mathcal{Y}} \newcommand{\Ocal}{\mathcal{O}} \newcommand{\bv}{\mathbf{v}} \newcommand{\Tr}{\text{Tr}} \newcommand{\Ccal}{\mathcal{C}}
 \]</span></p>
 </div>
 <p>Outline:</p>
 <hr>
+<p>Today, we take a closer look at a family of neural networks that has had remarkable success in <em>image processing</em>. These structures are a bit less flashy than the current language-based ‘AI’ models that are re-igniting humanity’s most escatalogical impulses, but they have had a quite transformative impact as well. While we will mainly focus on the mechanics of image <em>classification</em> in these notes, many of the basic structures we discuss here can be applied to other image related problems including:</p>
+<ul>
+<li>Segmentation: the task of dividing a complex image into distinct objects, an essential task when designing systems that interact with the real world, <em>e.g.</em> self-driving cars</li>
+<li>Image denoising, upscaling, and super-resolution: adding/refining detail not present in the original image following a statistical model learned from the training data</li>
+<li>Style transfer: <a href="https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Gatys_Image_Style_Transfer_CVPR_2016_paper.pdf">described here</a>
+</li>
+<li>Generation</li>
+</ul>
+<p>As discussed last time, while a sufficiently complex neural network can approximate essentially any function, much of the effectiveness of modern networks comes from their <em>inductive bias</em>. The aggregate effects of architectural choices, training data, <em>etc.</em> that encourage the fitted network to fit certain types of patterns. Image analysis is an effective way of demonstrating these behaviors as there are important structural / architectural choices and important steps in the construction of training data that are useful when designing these models.</p>
+<section id="stylized-facts-about-images" class="level2"><h2 class="anchored" data-anchor-id="stylized-facts-about-images">Stylized Facts About Images</h2>
+<p>When designing practices that promote inductive biases, it is often useful to determine what sorts of behaviors we want in our resulting model. We can think of these as ‘stylized facts’ that we want to capture. Even if these are not <em>literally</em> true, they are often ‘true enough’ to be helpful. Viewed in a certain light, these are (yet another) regularization idea: we push our model in a certain (generally true) direction to make it feasible to train on finite data, even if that simplification isn’t 100% true all of the time: the gains from simplification (variance reduction) are worth the pain of missing a few edge cases (systematic bias). As ML practice evolves and data sets become larger and larger, these practices evolve at the margin over time (we need less variance reduction with larger data sets) but we have not (yet) reached the point where they are not used.</p>
+<p>So what are our <em>stylized</em> facts for images?</p>
+<ul>
+<li><p>Images are rarely perfectly centered in frame, so we expect a degree of <em>translation invariance</em>. If we were to slide every pixel of an image one space to the left, the content of the image would not be functionally changed. We do not want to take this too far (if we slide the cat entirely out of frame, our image no longer has a cat), but for small shifts we want this to hold true.</p></li>
+<li><p>Images are rarely perfectly color corrected: if we lighten or darken things by a few points or shift a bit more energy from the blue channel to the red, we generally expect the image to stay unchanged. Again, this is only true up to a point (a chocolate lab is actually a different color than a black lab), but it’s useful.</p></li>
+<li><p>The content of images rarely depends on the <em>entire</em> frame. If you see only a portion of <a href="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg">Starry Night</a>, it is still recognizable.</p></li>
+<li>
+<p>Images are generally <em>rotation invariant</em>. An upside down cat is still a cat.</p>
+<p>This one is a bit less true than some of the others as direction sometimes encodes true semantic meaning (an up arrow vs a down arrow) and the choice to use this, or not, is a bit more problem-specific.</p>
+</li>
+</ul>
+<p>You might be able to think of others, but these are the ones that come to mind for me.</p>
+</section><section id="training-data" class="level2"><h2 class="anchored" data-anchor-id="training-data">Training Data</h2>
+<p>So how does this influence the data used for training?</p>
+<p>Suppose we are building a <em>doggo</em> classifier to separate good boys and girls from bad dogs (this is obviously a heavily imbalanced problem!) and we have the following training sample:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="./assets/good_dog1.png" class="img-fluid figure-img"></p>
+<figcaption>A very good dog indeed</figcaption></figure>
+</div>
+<p>Obviously, this image should be used in our training data. But we can also apply the stylized facts we showed above to create additional images that should get the same (good dog) label:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Generated by ChatGPT</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/magick/">magick</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Linking to ImageMagick 6.9.13.29
+Enabled features: cairo, fontconfig, freetype, heic, lcms, pango, raw, rsvg, webp
+Disabled features: fftw, ghostscript, x11</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Read original image</span></span>
+<span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/editing.html">image_read</a></span><span class="op">(</span><span class="st">"assets/good_dog1.png"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Get image dimensions</span></span>
+<span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/attributes.html">image_info</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span><span class="va">w</span> <span class="op">&lt;-</span> <span class="va">info</span><span class="op">$</span><span class="va">width</span></span>
+<span><span class="va">h</span> <span class="op">&lt;-</span> <span class="va">info</span><span class="op">$</span><span class="va">height</span></span>
+<span></span>
+<span><span class="co"># Function: translate image</span></span>
+<span><span class="va">shift_image</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">img</span>, <span class="va">dx</span> <span class="op">=</span> <span class="fl">0</span>, <span class="va">dy</span> <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/attributes.html">image_info</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span>  <span class="va">w</span> <span class="op">&lt;-</span> <span class="va">info</span><span class="op">$</span><span class="va">width</span></span>
+<span>  <span class="va">h</span> <span class="op">&lt;-</span> <span class="va">info</span><span class="op">$</span><span class="va">height</span></span>
+<span></span>
+<span>  <span class="fu"><a href="https://docs.ropensci.org/magick/reference/color.html">image_background</a></span><span class="op">(</span><span class="va">img</span>, <span class="st">"black"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_crop</a></span><span class="op">(</span></span>
+<span>      geometry <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span></span>
+<span>        <span class="st">"%dx%d%+d%+d"</span>,</span>
+<span>        <span class="va">w</span>, <span class="va">h</span>, <span class="op">-</span><span class="va">dx</span>, <span class="op">-</span><span class="va">dy</span></span>
+<span>      <span class="op">)</span>,</span>
+<span>      repage <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>    <span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># 1. Original</span></span>
+<span><span class="va">original</span> <span class="op">&lt;-</span> <span class="va">img</span></span>
+<span></span>
+<span><span class="co"># 2. Shift one pixel left</span></span>
+<span><span class="va">shifted</span> <span class="op">&lt;-</span> <span class="fu">shift_image</span><span class="op">(</span><span class="va">img</span>, dx <span class="op">=</span> <span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 3. Small rotation</span></span>
+<span><span class="va">rotated</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_rotate</a></span><span class="op">(</span><span class="va">img</span>, <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_resize</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%dx%d!"</span>, <span class="va">w</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 4. Horizontal flip</span></span>
+<span><span class="va">flipped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_flop</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 5. Vertical flip</span></span>
+<span><span class="va">vertical</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_flip</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 6. Random crop (75% of original dimensions)</span></span>
+<span><span class="va">crop_w</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">floor</a></span><span class="op">(</span><span class="va">w</span> <span class="op">*</span> <span class="fl">0.75</span><span class="op">)</span></span>
+<span><span class="va">crop_h</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">floor</a></span><span class="op">(</span><span class="va">h</span> <span class="op">*</span> <span class="fl">0.75</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="op">(</span><span class="va">w</span> <span class="op">-</span> <span class="va">crop_w</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="op">(</span><span class="va">h</span> <span class="op">-</span> <span class="va">crop_h</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">cropped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_crop</a></span><span class="op">(</span></span>
+<span>  <span class="va">img</span>,</span>
+<span>  geometry <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span></span>
+<span>    <span class="st">"%dx%d+%d+%d"</span>,</span>
+<span>    <span class="va">crop_w</span>, <span class="va">crop_h</span>, <span class="va">x</span>, <span class="va">y</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://docs.ropensci.org/magick/reference/transform.html">image_resize</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%dx%d!"</span>, <span class="va">w</span>, <span class="va">h</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 7. Increase brightness</span></span>
+<span><span class="va">brighter</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/color.html">image_modulate</a></span><span class="op">(</span></span>
+<span>  <span class="va">img</span>, brightness <span class="op">=</span> <span class="fl">120</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 8. Decrease brightness</span></span>
+<span><span class="va">darker</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/color.html">image_modulate</a></span><span class="op">(</span></span>
+<span>  <span class="va">img</span>, brightness <span class="op">=</span> <span class="fl">80</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 9. Add Gaussian noise</span></span>
+<span><span class="va">noisy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://docs.ropensci.org/magick/reference/effects.html">image_noise</a></span><span class="op">(</span></span>
+<span>  <span class="va">img</span>, noisetype <span class="op">=</span> <span class="st">"Gaussian"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Collect all images</span></span>
+<span><span class="va">augmented</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
+<span>  <span class="st">"Original"</span> <span class="op">=</span> <span class="va">original</span>,</span>
+<span>  <span class="st">"Shift left"</span> <span class="op">=</span> <span class="va">shifted</span>,</span>
+<span>  <span class="st">"Rotate 5 degrees"</span> <span class="op">=</span> <span class="va">rotated</span>,</span>
+<span>  <span class="st">"Horizontal flip"</span> <span class="op">=</span> <span class="va">flipped</span>,</span>
+<span>  <span class="st">"Vertical flip"</span> <span class="op">=</span> <span class="va">vertical</span>,</span>
+<span>  <span class="st">"Random crop"</span> <span class="op">=</span> <span class="va">cropped</span>,</span>
+<span>  <span class="st">"Brighter"</span> <span class="op">=</span> <span class="va">brighter</span>,</span>
+<span>  <span class="st">"Darker"</span> <span class="op">=</span> <span class="va">darker</span>,</span>
+<span>  <span class="st">"Gaussian noise"</span> <span class="op">=</span> <span class="va">noisy</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Create image gallery</span></span>
+<span><span class="fu"><a href="https://docs.ropensci.org/magick/reference/animation.html">image_montage</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">c</span>, <span class="va">augmented</span><span class="op">)</span>,</span>
+<span>  tile <span class="op">=</span> <span class="st">"3x3"</span>,</span>
+<span>  geometry <span class="op">=</span> <span class="st">"250x250+10+10"</span>,</span>
+<span>  gravity <span class="op">=</span> <span class="st">"center"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-image-augmentation" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="100%">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-image-augmentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="notes21_files/figure-html/fig-image-augmentation-1.png" id="fig-image-augmentation" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-image-augmentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="architecture" class="level2"><h2 class="anchored" data-anchor-id="architecture">Architecture</h2>
+</section><section id="example" class="level2"><h2 class="anchored" data-anchor-id="example">Example</h2>
 
 
-
-</main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -576,4 +761,4 @@ $\newcommand{\R}{\mathbb{R}} \newcommand{\E}{\mathbb{E}} \newcommand{\V}{\mathbb
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/notes21.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/notes21.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/notes21.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/notes21.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
