@@ -32,6 +32,13 @@ COMPETITION_ENDS <- read_csv("key_dates.csv") |>
     strftime("%A %B %d, %Y")
 
 
+SLIDES_DUE <- read_csv("key_dates.csv") |>
+    filter(Item == "Prediction Competition") |>
+    filter(str_detect(Details, "Slides")) |> 
+    mutate(dt = as.POSIXct(paste(Date, "23:59pm"))) |> 
+    pull(dt) |> 
+    strftime("%A %B %d, %Y at %H:%M %p")
+
 REPORT_DUE <- read_csv("key_dates.csv") |>
     filter(Item == "Prediction Competition") |>
     filter(str_detect(Details, "Report")) |> 
@@ -442,10 +449,10 @@ raised.
 #| message: false
 #| warning: false
 library(tidyverse); library(glue)
-final_report_due <- function(){
-    read_csv("key_dates.csv") |>
+final_slides_due <- function(){
+   read_csv("key_dates.csv") |>
         filter(`Course Element` == "Prediction Competition") |>
-        filter(str_detect(`Details`, "Report")) |>
+        filter(str_detect(`Details`, "Slides")) |>
         mutate(dt = paste(Date, Time)) |>
         pull(dt)
 }
@@ -482,11 +489,12 @@ presentation should include discussion of:
   did you use in your model development process? 
   
 Presentations must be submitted as PDF slides by midnight the night before 
-Tuesday's class. The instructor will aggregate slides into a single 'deck' to be
-used by all students. (Teams of two should both submit a copy of their slides. The
-instructor will de-duplicate submissions.) The instructor will assign students
-to present in a **randomized** order and cannot guarantee whether any particular
-presentation will fall on Tuesday or Thursday, so plan to attend both days. 
+Monday's class (`r SLIDES_DUE`). The instructor will aggregate slides into a 
+single 'deck' to be used by all students. (Teams of two should both submit a 
+copy of their slides. The instructor will de-duplicate submissions.) The 
+instructor will assign students to present in a **randomized** order and cannot
+guarantee whether any particular presentation will fall on Monday or Wednesday, 
+so plan to attend both days. 
   
 Students will be graded according to the following rubric: 
 
