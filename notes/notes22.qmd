@@ -9,3 +9,187 @@ notes_title: "`r readr::read_csv('key_dates.csv') |> dplyr::filter(Item == 'Clas
 Outline: 
 
 --- 
+
+Today, we discuss the application of neural networks to *text* data. While we
+will principally be focused on text (natural language) data, many of the methods
+we discuss are in fact more broadly applicable to *sequence* data. By *sequence*,
+we mean any data type where _order_ matters and the input data is of potentially
+variable length. Obviously natural language is the primary example here, but
+any sort of time series data (financial time series, neural recordings, *etc*)
+fall into this category, along with more esoteric examples like genetic sequence
+data (see [Alpha Fold]) or even music. 
+
+These types of models are _rapidly_ advancing and are (at present) the most 
+widely recognized way in which machine learning ("AI") is transforming society.
+Our textbook (ISL) discusses an approach, so-called *recurrent neural networks*,
+that has been almost uniformly supplanted by so-called *transformer* 
+architectures. We will discuss RNNs only briefly here, to highlight the ways
+in which modern transforms improve upon them. It's also worth noting that the
+precise details I discuss below will quickly be out of date, even if the general
+themes seem likely to remain valid for the foreseeable future. 
+
+As with images, let's prime our discussion by considering the structure of
+natural language and identifying the structures and challenges that we will need
+to design our models to reflect. 
+
+- As the name suggests, language is *sequential* and order matters. "Dog bites
+  man" and "Man bites dog" are quite different, even though it's 'just' a matter
+  of re-ordering some words. Unlike images, we will need to design approaches
+  that capture positional data, not just the words themselves. 
+  
+  (This will justify our use of *positional* encodings. More below.)
+- Language has _long-range_ dependence. Unlike images, where pixel-proximity
+  implies relationship (parts of the same object), words, especially pronouns,
+  can refer back many positions in a sentence: "The topics that the students
+  discussed in their courses and reviewed in the textbooks they checked out
+  from the campus libraries were extremely advanced." Here the verb (`were`) 
+  and the final (predicate) adjective (`advanced`) refer all the way back to 
+  `topics`, even though gramatically and conceptually, they could agree with 
+  `students`, `courses`, `textbooks`, and `libraries`. 
+  
+  (This will motivate mechanisms for variable 'look-back', especially 
+  self-attention.)
+
+- Language is *polyvalent*: words that appear the same on the page can be quite
+  different in interpretation: "On one hot day, my friend gave me his hot take
+  about why NVidia shouldn't be a hot stock." In this sentence, `hot` refers to
+  literal physical temperature, an ill-considered opinion, or a good investment.
+  In other contexts, it may not even be quite obvious what a word means without
+  additional context: "Fruit flies like a banana." Do we have happy insects or
+  yellow projectiles?
+  
+  We will want to allow the same word to have multiple representations.
+  
+- Language is compositional: the semantics of a phrase involve complex 
+  interactions. "Bad", "Not bad", "Not so bad", and "Not at all bad" 
+  are all quite different comments to get back on an essay. 
+  
+  We will need something that looks at more than just the single most recent 
+  word.
+  
+  (You might remember a variant of this that came up *circa* 2020 when social
+  media sites were trying to exercise control over the discussion of vaccines on
+  their platforms. A medical vial that says "vaccine" is an acceptable image, as
+  is one that says "poison - do not take", but putting those both on the same
+  image was typically something they wanted to suppress.)
+
+- Language is of variable length, so we will need a model that can handle
+  variable length input. Contrast this with image modeling, where we typically
+  work from a data set of images of a fixed size and pre-process them to up- or
+  down-scale as appropriate.
+  
+Despite these challenges, language still exhibits strong statistical 
+regularities, some grammatical ("My favorite food is ____" expects a noun, not
+the verb 'sing') and some factual ("At that time, the US Capital was ____"
+could conceivably be Philadelphia, New York, or Washington, but we wouldn't 
+expect Topeka outside of some very obscure fiction writing.)
+
+So we have several challenges: 
+
+- Variable relationships
+- Variable input size
+- Complex context-dependent mapping from words to concepts
+  
+Handling all of these will require some rather fancy modeling work. 
+
+## Tokenization
+
+Before we go too far, let's pick off some low-hanging fruit. There are a **lot**
+of words. Any model that has to deal with every word will be enormous. But among
+those words, there is a long tail and most of them aren't used that often. This
+poses an additional challenge - rare words give us relatively little training
+data to work with. But words - particularly rare words - do have internal 
+structure, reflecting common linguistic roots. 
+
+We rarely actually work at the *word* level, and instead work at a slightly
+finer level of so-called 'tokens' (roughly 'word parts'). By breaking words into
+tokens, we can pick up on morophological similarities (*swimming*, *singing*,
+*eating*: the `-ing` at the end has the same gerund meaning). 
+
+This also gives us the ability to handle complex and rare jargon words. Medical
+lingo gives us some exquisite examples. You probably haven't ever heard the
+word: 
+
+> `pneumonoultramicroscopicsilicovolcanoconiosis`
+
+And it's not likely to be common in any training corpus an LLM might encounter.
+But, if we break it into pieces, we actually can make some sense of this: 
+
+- `pneumo`: lungs
+- `ultra`: very
+- `micro`: small
+- `scopic`: size
+- `silico`: sand or dust
+- `volcano`: volcano
+- `iosis`: disorder
+
+From these, you might (rightly) guess that this mouthful refers to the breathing
+disorders associated with breathing in lots of fine sandy dust, particularly 
+of the sort associated with geological activity. (Though, in modern contexts we
+see this more with industrial work.)
+
+By breaking the big word into tokens, we give the model a chance to build upon
+these common roots and learn them across contexts. This also gives the model
+a chance to make a guess when encountering a new word. 
+
+This type of token structure is common throughout technical jargon from the
+`homoousis`/`homoiousis` debates of early Christians, to physicists studying
+`magnetohydrodynamics`, to political historians writing about the 
+`antidisestablishmentarian ` efforts to thwart Jeremy Bentham, and many more.
+
+But tokens give us more than just fancy science: they also let us deal with more
+mundane linguistic structure: `cats` = `cat` + `s`. `cats` is just the concept
+of a `cat` crossed with pluralization.
+
+If you have done text processing before,  you may have come across the idea of
+"stop words": low-signal words that can be safely discarded: `a`, `an`, `the`,
+`to`, *etc*. Modern LLMs **do not** use stop word ideas as they want to capture
+the subtle differences in "I am *an* expert in basset hound history, but not
+*the* expert." that a stop-word filter would miss. 
+
+## Embeddings
+
+To begin, we note that even our fanciest neural networks are still ultimately 
+numerical operators: they are built out of matrix multiplications, additions, 
+non-linear activations, and the like. To work with text, we will need some sort
+of transformation that moves us from the world of categorical/qualitative to
+quantitative (on the input end) and back again (on the output end). We have
+of course already done a bit of this when we discussed _encoding_ of categorical
+predictors way back in our discussion of OLS. But for complex text models, we
+will need something a bit more juicy. 
+
+When we first considered encodings, they were mathematically useful, but 
+semantically meaningless. We might have represented three species of penguins
+as $(0, 0, 1)$, $(0, 1, 0)$, and $(1, 0, 0)$ but this told us basically nothing
+about the relationships among the species. For text, however, we do want to capture
+things like semantic similarity: 'tuxedo' and 'suit' should be "closer" than
+'tuxedo' and 'subway'. This is the key difference that gives rise to _embeddings_
+rather than simple encodings. When we map text to 'numeric space', we want to do
+so in a way that the geometry of the numeric space corresponds to the meanings
+of the original text. Then, mathematical methods can pick up on these semantic
+relationships (think $K$-NN: it's important if two points are 'close'). A 
+famous (though not 100% accurate) example is that we want equations like
+
+$$ \text{Queen} \approx \text{King} - \text{Man} + \text{Woman}$$ 
+
+to make sense and to be true when we replace the words with their numeric 
+representations. 
+
+This already poses an interesting challenge: 
+
+- For equations like the above to make sense, we need to have a finite number
+  of dimensions. We don't just map every word to its own 0/1 feature. 
+- We can't map the words all willy-nilly if we want to preserve that structure.
+
+We're not going to get into the details of this, but models like `BERT` are a
+good starting point. Note that, while early embeddings were often word based,
+modern approaches work token-by-token. 
+
+## Transformers
+
+The next piece of the modern LLM stack is the **transformer**, a particularly
+brilliant idea that accounts for the variable length and arbitrary lookback
+we associate with natural language. This is perhaps the most important way in
+which modern LLMs differ from the RNNs discussed in your textbook. An RNN
+processes words one at a time and uses them to update an internal `state`. (If
+you have heard of a hidden Markov model, thats a useful starting point.)

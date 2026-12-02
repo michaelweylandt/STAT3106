@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="dcterms.date" content="2026-09-08">
+<meta name="dcterms.date" content="2026-12-02">
 <title>Notes for Lecture #22: Unit IV. Neural Methods: Transformers – Robots in Disguise – STAT 3106</title>
 <style>
 /* Default styles provided by pandoc.
@@ -136,24 +136,31 @@ window.Quarto = {
       </div> <!-- /container-fluid -->
     </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#tokenization" id="toc-tokenization" class="nav-link active" data-scroll-target="#tokenization">Tokenization</a></li>
+  <li><a href="#embeddings" id="toc-embeddings" class="nav-link" data-scroll-target="#embeddings">Embeddings</a></li>
+  <li><a href="#transformers" id="toc-transformers" class="nav-link" data-scroll-target="#transformers">Transformers</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/notes22.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/notes22.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
 <h1 class="title">Notes for Lecture #22: Unit IV. Neural Methods: Transformers – Robots in Disguise</h1>
 </div>
 
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-right">
 
     
     <div>
     <div class="quarto-title-meta-heading">Last Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 8, 2026</p>
+      <p class="date">December 2, 2026</p>
     </div>
   </div>
   
@@ -164,15 +171,87 @@ window.Quarto = {
 
 </header><div style="display: none;">
 <p><span class="math display">\[
-$\newcommand{\R}{\mathbb{R}} \newcommand{\E}{\mathbb{E}} \newcommand{\V}{\mathbb{V}} \newcommand{\P}{\mathbb{P}} \newcommand{\C}{\mathbb{C}} \newcommand{\bbeta}{\mathbb{\beta}} \newcommand{\bone}{\mathbf{1}} \newcommand{\bzero}{\mathbf{0}} \newcommand{\ba}{\mathbf{a}} \newcommand{\bb}{\mathbf{b}} \newcommand{\bc}{\mathbf{c}} \newcommand{\bv}{\mathbf{v}} \newcommand{\br}{\mathbf{r}} \newcommand{\bw}{\mathbf{w}} \newcommand{\bx}{\mathbf{x}} \newcommand{\by}{\mathbf{y}} \newcommand{\bz}{\mathbf{z}} \newcommand{\bX}{\mathbf{X}} \newcommand{\bA}{\mathbf{A}} \newcommand{\bB}{\mathbf{B}} \newcommand{\bC}{\mathbf{C}} \newcommand{\bD}{\mathbf{D}} \newcommand{\bu}{\mathbf{u}} \newcommand{\bU}{\mathbf{U}} \newcommand{\bV}{\mathbf{V}} \newcommand{\bI}{\mathbf{I}} \newcommand{\bH}{\mathbf{H}} \newcommand{\bW}{\mathbf{W}} \newcommand{\bK}{\mathbf{K}} \newcommand{\bR}{\mathbf{R}} \newcommand{\argmin}{\text{arg\,min}} \newcommand{\argmax}{\text{arg\,max}} \newcommand{\MSE}{\text{MSE}} \newcommand{\Fcal}{\mathcal{F}} \newcommand{\Dcal}{\mathcal{D}} \newcommand{\Ycal}{\mathcal{Y}} \newcommand{\Ocal}{\mathcal{O}} \newcommand{\bv}{\mathbf{v}} \newcommand{\Tr}{\text{Tr}}
+$\newcommand{\Xcal}{\mathcal{X}}\newcommand{\R}{\mathbb{R}} \newcommand{\E}{\mathbb{E}} \newcommand{\V}{\mathbb{V}} \newcommand{\P}{\mathbb{P}} \newcommand{\C}{\mathbb{C}} \newcommand{\bbeta}{\mathbb{\beta}} \newcommand{\bone}{\mathbf{1}} \newcommand{\bzero}{\mathbf{0}} \newcommand{\ba}{\mathbf{a}} \newcommand{\bb}{\mathbf{b}} \newcommand{\bc}{\mathbf{c}} \newcommand{\bv}{\mathbf{v}} \newcommand{\br}{\mathbf{r}} \newcommand{\bw}{\mathbf{w}} \newcommand{\bx}{\mathbf{x}} \newcommand{\by}{\mathbf{y}} \newcommand{\bz}{\mathbf{z}} \newcommand{\bX}{\mathbf{X}} \newcommand{\bA}{\mathbf{A}} \newcommand{\bB}{\mathbf{B}} \newcommand{\bC}{\mathbf{C}} \newcommand{\bD}{\mathbf{D}} \newcommand{\bu}{\mathbf{u}} \newcommand{\bU}{\mathbf{U}} \newcommand{\bV}{\mathbf{V}} \newcommand{\bI}{\mathbf{I}} \newcommand{\bH}{\mathbf{H}} \newcommand{\bW}{\mathbf{W}} \newcommand{\bK}{\mathbf{K}} \newcommand{\bR}{\mathbf{R}} \newcommand{\argmin}{\text{arg\,min}} \newcommand{\argmax}{\text{arg\,max}} \newcommand{\MSE}{\text{MSE}} \newcommand{\Fcal}{\mathcal{F}} \newcommand{\Dcal}{\mathcal{D}} \newcommand{\Ycal}{\mathcal{Y}} \newcommand{\Ocal}{\mathcal{O}} \newcommand{\bv}{\mathbf{v}} \newcommand{\Tr}{\text{Tr}} \newcommand{\Ccal}{\mathcal{C}}
 \]</span></p>
 </div>
 <p>Outline:</p>
 <hr>
+<p>Today, we discuss the application of neural networks to <em>text</em> data. While we will principally be focused on text (natural language) data, many of the methods we discuss are in fact more broadly applicable to <em>sequence</em> data. By <em>sequence</em>, we mean any data type where <em>order</em> matters and the input data is of potentially variable length. Obviously natural language is the primary example here, but any sort of time series data (financial time series, neural recordings, <em>etc</em>) fall into this category, along with more esoteric examples like genetic sequence data (see [Alpha Fold]) or even music.</p>
+<p>These types of models are <em>rapidly</em> advancing and are (at present) the most widely recognized way in which machine learning (“AI”) is transforming society. Our textbook (ISL) discusses an approach, so-called <em>recurrent neural networks</em>, that has been almost uniformly supplanted by so-called <em>transformer</em> architectures. We will discuss RNNs only briefly here, to highlight the ways in which modern transforms improve upon them. It’s also worth noting that the precise details I discuss below will quickly be out of date, even if the general themes seem likely to remain valid for the foreseeable future.</p>
+<p>As with images, let’s prime our discussion by considering the structure of natural language and identifying the structures and challenges that we will need to design our models to reflect.</p>
+<ul>
+<li>
+<p>As the name suggests, language is <em>sequential</em> and order matters. “Dog bites man” and “Man bites dog” are quite different, even though it’s ‘just’ a matter of re-ordering some words. Unlike images, we will need to design approaches that capture positional data, not just the words themselves.</p>
+<p>(This will justify our use of <em>positional</em> encodings. More below.)</p>
+</li>
+<li>
+<p>Language has <em>long-range</em> dependence. Unlike images, where pixel-proximity implies relationship (parts of the same object), words, especially pronouns, can refer back many positions in a sentence: “The topics that the students discussed in their courses and reviewed in the textbooks they checked out from the campus libraries were extremely advanced.” Here the verb (<code>were</code>) and the final (predicate) adjective (<code>advanced</code>) refer all the way back to <code>topics</code>, even though gramatically and conceptually, they could agree with <code>students</code>, <code>courses</code>, <code>textbooks</code>, and <code>libraries</code>.</p>
+<p>(This will motivate mechanisms for variable ‘look-back’, especially self-attention.)</p>
+</li>
+<li>
+<p>Language is <em>polyvalent</em>: words that appear the same on the page can be quite different in interpretation: “On one hot day, my friend gave me his hot take about why NVidia shouldn’t be a hot stock.” In this sentence, <code>hot</code> refers to literal physical temperature, an ill-considered opinion, or a good investment. In other contexts, it may not even be quite obvious what a word means without additional context: “Fruit flies like a banana.” Do we have happy insects or yellow projectiles?</p>
+<p>We will want to allow the same word to have multiple representations.</p>
+</li>
+<li>
+<p>Language is compositional: the semantics of a phrase involve complex interactions. “Bad”, “Not bad”, “Not so bad”, and “Not at all bad” are all quite different comments to get back on an essay.</p>
+<p>We will need something that looks at more than just the single most recent word.</p>
+<p>(You might remember a variant of this that came up <em>circa</em> 2020 when social media sites were trying to exercise control over the discussion of vaccines on their platforms. A medical vial that says “vaccine” is an acceptable image, as is one that says “poison - do not take”, but putting those both on the same image was typically something they wanted to suppress.)</p>
+</li>
+<li><p>Language is of variable length, so we will need a model that can handle variable length input. Contrast this with image modeling, where we typically work from a data set of images of a fixed size and pre-process them to up- or down-scale as appropriate.</p></li>
+</ul>
+<p>Despite these challenges, language still exhibits strong statistical regularities, some grammatical (“My favorite food is ____” expects a noun, not the verb ‘sing’) and some factual (“At that time, the US Capital was ____” could conceivably be Philadelphia, New York, or Washington, but we wouldn’t expect Topeka outside of some very obscure fiction writing.)</p>
+<p>So we have several challenges:</p>
+<ul>
+<li>Variable relationships</li>
+<li>Variable input size</li>
+<li>Complex context-dependent mapping from words to concepts</li>
+</ul>
+<p>Handling all of these will require some rather fancy modeling work.</p>
+<section id="tokenization" class="level2"><h2 class="anchored" data-anchor-id="tokenization">Tokenization</h2>
+<p>Before we go too far, let’s pick off some low-hanging fruit. There are a <strong>lot</strong> of words. Any model that has to deal with every word will be enormous. But among those words, there is a long tail and most of them aren’t used that often. This poses an additional challenge - rare words give us relatively little training data to work with. But words - particularly rare words - do have internal structure, reflecting common linguistic roots.</p>
+<p>We rarely actually work at the <em>word</em> level, and instead work at a slightly finer level of so-called ‘tokens’ (roughly ‘word parts’). By breaking words into tokens, we can pick up on morophological similarities (<em>swimming</em>, <em>singing</em>, <em>eating</em>: the <code>-ing</code> at the end has the same gerund meaning).</p>
+<p>This also gives us the ability to handle complex and rare jargon words. Medical lingo gives us some exquisite examples. You probably haven’t ever heard the word:</p>
+<blockquote class="blockquote">
+<p><code>pneumonoultramicroscopicsilicovolcanoconiosis</code></p>
+</blockquote>
+<p>And it’s not likely to be common in any training corpus an LLM might encounter. But, if we break it into pieces, we actually can make some sense of this:</p>
+<ul>
+<li>
+<code>pneumo</code>: lungs</li>
+<li>
+<code>ultra</code>: very</li>
+<li>
+<code>micro</code>: small</li>
+<li>
+<code>scopic</code>: size</li>
+<li>
+<code>silico</code>: sand or dust</li>
+<li>
+<code>volcano</code>: volcano</li>
+<li>
+<code>iosis</code>: disorder</li>
+</ul>
+<p>From these, you might (rightly) guess that this mouthful refers to the breathing disorders associated with breathing in lots of fine sandy dust, particularly of the sort associated with geological activity. (Though, in modern contexts we see this more with industrial work.)</p>
+<p>By breaking the big word into tokens, we give the model a chance to build upon these common roots and learn them across contexts. This also gives the model a chance to make a guess when encountering a new word.</p>
+<p>This type of token structure is common throughout technical jargon from the <code>homoousis</code>/<code>homoiousis</code> debates of early Christians, to physicists studying <code>magnetohydrodynamics</code>, to political historians writing about the <code>antidisestablishmentarian</code> efforts to thwart Jeremy Bentham, and many more.</p>
+<p>But tokens give us more than just fancy science: they also let us deal with more mundane linguistic structure: <code>cats</code> = <code>cat</code> + <code>s</code>. <code>cats</code> is just the concept of a <code>cat</code> crossed with pluralization.</p>
+<p>If you have done text processing before, you may have come across the idea of “stop words”: low-signal words that can be safely discarded: <code>a</code>, <code>an</code>, <code>the</code>, <code>to</code>, <em>etc</em>. Modern LLMs <strong>do not</strong> use stop word ideas as they want to capture the subtle differences in “I am <em>an</em> expert in basset hound history, but not <em>the</em> expert.” that a stop-word filter would miss.</p>
+</section><section id="embeddings" class="level2"><h2 class="anchored" data-anchor-id="embeddings">Embeddings</h2>
+<p>To begin, we note that even our fanciest neural networks are still ultimately numerical operators: they are built out of matrix multiplications, additions, non-linear activations, and the like. To work with text, we will need some sort of transformation that moves us from the world of categorical/qualitative to quantitative (on the input end) and back again (on the output end). We have of course already done a bit of this when we discussed <em>encoding</em> of categorical predictors way back in our discussion of OLS. But for complex text models, we will need something a bit more juicy.</p>
+<p>When we first considered encodings, they were mathematically useful, but semantically meaningless. We might have represented three species of penguins as <span class="math inline">\((0, 0, 1)\)</span>, <span class="math inline">\((0, 1, 0)\)</span>, and <span class="math inline">\((1, 0, 0)\)</span> but this told us basically nothing about the relationships among the species. For text, however, we do want to capture things like semantic similarity: ‘tuxedo’ and ‘suit’ should be “closer” than ‘tuxedo’ and ‘subway’. This is the key difference that gives rise to <em>embeddings</em> rather than simple encodings. When we map text to ‘numeric space’, we want to do so in a way that the geometry of the numeric space corresponds to the meanings of the original text. Then, mathematical methods can pick up on these semantic relationships (think <span class="math inline">\(K\)</span>-NN: it’s important if two points are ‘close’). A famous (though not 100% accurate) example is that we want equations like</p>
+<p><span class="math display">\[ \text{Queen} \approx \text{King} - \text{Man} + \text{Woman}\]</span></p>
+<p>to make sense and to be true when we replace the words with their numeric representations.</p>
+<p>This already poses an interesting challenge:</p>
+<ul>
+<li>For equations like the above to make sense, we need to have a finite number of dimensions. We don’t just map every word to its own 0/1 feature.</li>
+<li>We can’t map the words all willy-nilly if we want to preserve that structure.</li>
+</ul>
+<p>We’re not going to get into the details of this, but models like <code>BERT</code> are a good starting point. Note that, while early embeddings were often word based, modern approaches work token-by-token.</p>
+</section><section id="transformers" class="level2"><h2 class="anchored" data-anchor-id="transformers">Transformers</h2>
+<p>The next piece of the modern LLM stack is the <strong>transformer</strong>, a particularly brilliant idea that accounts for the variable length and arbitrary lookback we associate with natural language. This is perhaps the most important way in which modern LLMs differ from the RNNs discussed in your textbook. An RNN processes words one at a time and uses them to update an internal <code>state</code>. (If you have heard of a hidden Markov model, thats a useful starting point.)</p>
 
 
-
-</main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -576,4 +655,4 @@ $\newcommand{\R}{\mathbb{R}} \newcommand{\E}{\mathbb{E}} \newcommand{\V}{\mathbb
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/notes22.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/notes22.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/notes22.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/notes22.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
