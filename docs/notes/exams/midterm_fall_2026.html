@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>STAT 3106 Midterm Exam – STAT 3106</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-d0bce4a04b23f422c7b30105ccc472a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">STAT 3106</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item">
+    <a class="nav-link" href="../.././syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../.././notes.html"> 
+<span class="menu-text">Lecture Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../.././problem_sets.html"> 
+<span class="menu-text">Problem Sets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../.././competition.html"> 
+<span class="menu-text">Applied Final Exam</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../.././resources.html"> 
+<span class="menu-text">Additional Resources and Course Policies</span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#multiple-choice-26-points-total-at-2-points-each" id="toc-multiple-choice-26-points-total-at-2-points-each" class="nav-link active" data-scroll-target="#multiple-choice-26-points-total-at-2-points-each">Multiple Choice (26 Points Total at 2 Points Each)</a></li>
+  <li><a href="#short-answer-50-points---10-questions-at-5-points-each---best-10-of-12" id="toc-short-answer-50-points---10-questions-at-5-points-each---best-10-of-12" class="nav-link" data-scroll-target="#short-answer-50-points---10-questions-at-5-points-each---best-10-of-12">Short Answer (50 points - 10 questions at 5 points each - Best 10 of 12)</a></li>
+  <li><a href="#long-answer-24-points" id="toc-long-answer-24-points" class="nav-link" data-scroll-target="#long-answer-24-points">Long Answer (24 points)</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/exams/midterm_fall_2026.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/exams/midterm_fall_2026.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">STAT 3106 Midterm Exam</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><p><span class="math display">\[\newcommand{\bX}{\mathbf{X}}\newcommand{\by}{\mathbf{y}}\newcommand{\bx}{\mathbf{x}}\newcommand{\R}{\mathbb{R}}\newcommand{\bbeta}{\mathbf{\beta}}\newcommand{\argmin}{\text{arg min}}\newcommand{\bD}{\mathbf{D}}\newcommand{\bzero}{\mathbf{0}}\newcommand{\bI}{\mathbf{I}}\newcommand{\bz}{\mathbf{z}}\newcommand{\bQ}{\mathbf{Q}}\newcommand{\bU}{\mathbf{U}}\newcommand{\bV}{\mathbf{V}}\newcommand{\bone}{\mathbf{1}}\newcommand{\bY}{\mathbf{Y}}\newcommand{\bA}{\mathbf{A}} \newcommand{\bw}{\mathbf{w}}\]</span></p>
+<section id="multiple-choice-26-points-total-at-2-points-each" class="level2"><h2 class="anchored" data-anchor-id="multiple-choice-26-points-total-at-2-points-each">Multiple Choice (26 Points Total at 2 Points Each)</h2>
+<ol type="1">
+<li>
+<p>True/False: When performing <em>many</em> statistical tests, the probability of having at least one <em>many</em> is much higher than the nominal significance of each test would suggest.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>True</strong>. This is the fundamental challenge of <em>multiple testing</em>, as illustrated by XKCD:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><img src="https://imgs.xkcd.com/comics/significant.png" class="img-fluid figure-img"></p>
+<figcaption>XKCD Jellybeans Comic</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False: Models with higher training error always have higher test error.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>False.</strong> If this were true, we could solve all of life’s problems by minimizing training error with no regard for overfitting.</p>
+<p><em>Aside</em>: This story is made somewhat more difficult by recent studies in ML practice where we have learned to fit rather complex models in a way that keeps both training and test error small. We have discussed this at various points throughout the semester, but it is still by no means an <em>always</em> relationship.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False: Spline methods (“GAMs”) use a ridge- like penalty to balance flexibility with model fit:</p>
+<p><span class="math display">\[\text{argmin}_{f} \text{Training Loss}(f; \bX, \by) + \lambda \underbrace{\int |f''(x)|^2 \, \text{d}x}_{\text{Roughness Penalty / Flamboyancy Functional}}\]</span></p>
+<p>As this penalty goes to infinity, these models converge to a standard linear model.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>True</strong>. The roughness penalty is applied to the second derivative (curvature) so as <span class="math inline">\(\lambda \to \infty\)</span>, the curvature is forced to zero, <em>i.e.</em>, a flat line.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False: Boosted ensembles typically have higher bias and lower variance than their individual base learners</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>False</strong>. By combining many simple models, boosting is able to capture shapes far more complicated than any individual base learner. In practice, boosting uses stumps / shallow trees to fit <span class="math inline">\(\approx\)</span> any function well (with enough data, suitably tuned, <em>etc.</em>).</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False: When faced with severely unbalanced data for a classification task, one can increase weights on the dominant class to encourage the classifier to fit both classes well.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>False</strong>. One should increase weights on the <em>rare</em> class to force the ERM to pay equal attention to both classes.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False. When stacking, the same data set should be used to build the base learners as to learn the ensemble weights.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>False</strong>. A new data split (query set / ensembling set) should be used any time we are making a new ‘decision’, such as the stacking weights. If this were not the case, stacking would always upweight the models that have the lowest training error, putting us at risk of overfitting.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False: Bagging is particularly effective when combined with linear classifiers.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>False</strong>. Bagging averages many of the same type of classifier, so an average of linear classifiers is still linear, keeping the bias the same. Since linear classifiers already have (relatively) low variance, averaging them doesn’t help nearly as much as bagging non-linear classifiers.</p>
+<p>It can be shown that bagging linear classifiers is essentially ridge penalization with extra steps.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><span class="math inline">\(K\)</span> nearest neighbors increases in variance as <span class="math inline">\(K\)</span> increases.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>False</strong>. As <span class="math inline">\(K\)</span> increases, predictions are based on a larger set of nearest neighbors, reducing variance. In the limit (<span class="math inline">\(K=n\)</span>), we reduce all the way to the global mean.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>True/False: The principal aim of <em>supervised</em> machine learning is to learn relationships between predictors <span class="math inline">\(\bX\)</span> and a response <span class="math inline">\(Y\)</span> from data.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>True</strong>. While we may have secondary goals (interpretation, feature selection, causal inference), these are all downstream of having an effective predictor.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Select One: Which of the following is true about Mean Squared Error (MSE) as a loss function?</p>
+<ul>
+<li>
+<span class="math inline">\(\square\)</span> MSE is always positive</li>
+<li>
+<span class="math inline">\(\square\)</span> MSE targets the median of the response</li>
+<li>
+<span class="math inline">\(\square\)</span> MSE has the same units as the response variable <span class="math inline">\(Y\)</span>
+</li>
+<li>
+<span class="math inline">\(\square\)</span> The combination of MSE loss and a Ridge penalty for linear regression has a closed form solution</li>
+<li>
+<span class="math inline">\(\square\)</span> MSE is a good proxy for true positive rate in classification</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The combination of MSE loss and a Ridge penalty for linear regression has a closed form solution. Specifically:</p>
+<p><span class="math display">\[\argmin_{\bbeta} \frac{1}{2}\|\by - \bX\bbeta\|_2^2 + \frac{\lambda}{2}\|\bbeta\|_2^2 = (\bX^{\top}\bX + \lambda \bI)^{-1}\bX^{\top}\by\]</span></p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Select One: Which of the following is true about convexity in machine learning?</p>
+<ul>
+<li>
+<span class="math inline">\(\square\)</span> Convexity guarantees that the fitted model will minimize the test error</li>
+<li>
+<span class="math inline">\(\square\)</span> Convexity allows us to use first-order methods</li>
+<li>
+<span class="math inline">\(\square\)</span> Convexity is necessary for a model to generalize well</li>
+<li>
+<span class="math inline">\(\square\)</span> <span class="math inline">\(f(x) = \log |x|\)</span> is convex</li>
+<li>
+<span class="math inline">\(\square\)</span> The “hinge loss” used by SVMs is convex</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The `hinge loss’ used by SVMs is convex.</p>
+<p>If you do not recall the definition of the hinge loss (roughly <span class="math inline">\(f(x) = (1 - x)_+\)</span>), you can also figure this out by process of elimination.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Select <strong>all</strong> of the following that are true about ridge regression:</p>
+<ul>
+<li>
+<span class="math inline">\(\square\)</span> It uses an <span class="math inline">\(\ell_1\)</span> (taxicab/Manhattan norm) penalty</li>
+<li>
+<span class="math inline">\(\square\)</span> It improves predictive performance on any data set</li>
+<li>
+<span class="math inline">\(\square\)</span> It can be used in <span class="math inline">\(p \gg n\)</span> scenarios</li>
+<li>
+<span class="math inline">\(\square\)</span> It can be used in <span class="math inline">\(n \gg p\)</span> scenarios</li>
+<li>
+<span class="math inline">\(\square\)</span> On average, it beats OLS on the test set</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>
+<span class="math inline">\(\square\)</span> It can be used in <span class="math inline">\(p \gg n\)</span> scenarios</li>
+<li>
+<span class="math inline">\(\square\)</span> It can be used in <span class="math inline">\(n \gg p\)</span> scenarios</li>
+<li>
+<span class="math inline">\(\square\)</span> On average, it beats OLS on the test set</li>
+</ul>
+<p>Ridge regression does not beat OLS on the training set (OLS is the ERM) and it does not use an <span class="math inline">\(\ell_1\)</span> penalty; <span class="math inline">\(\ell_1\)</span> penalty is the Lasso.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Which of the following are <em>generative</em> classifiers? Check all that apply.</p>
+<ul>
+<li>
+<span class="math inline">\(\square\)</span> Gradient Boosted Trees</li>
+<li>
+<span class="math inline">\(\square\)</span> Latent Dirichlet Allocation (LDA)</li>
+<li>
+<span class="math inline">\(\square\)</span> Decision Trees</li>
+<li>
+<span class="math inline">\(\square\)</span> Naive Bayes</li>
+<li>
+<span class="math inline">\(\square\)</span> Quadratic Discriminant Analysis</li>
+<li>
+<span class="math inline">\(\square\)</span> Logistic Regression</li>
+<li>
+<span class="math inline">\(\square\)</span> Support Vector Machines / Margin Classifiers</li>
+<li>
+<span class="math inline">\(\square\)</span> Random Forests</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>
+<span class="math inline">\(\square\)</span> Naive Bayes</li>
+<li>
+<span class="math inline">\(\square\)</span> Quadratic Discriminant Analysis</li>
+</ul>
+<p>Don’t confuse Latent Dirichlet Allocation with Linear Discriminant Analysis.</p>
+</div>
+</div>
+</div>
+</li>
+</ol></section><section id="short-answer-50-points---10-questions-at-5-points-each---best-10-of-12" class="level2"><h2 class="anchored" data-anchor-id="short-answer-50-points---10-questions-at-5-points-each---best-10-of-12">Short Answer (50 points - 10 questions at 5 points each - Best 10 of 12)</h2>
+<ol type="1">
+<li>
+<p>Give three reasons we may want to use a <em>sparse</em> regression or classification model like the Lasso.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Possible answers include:</p>
+<ol type="1">
+<li><p>Interpretability</p></li>
+<li><p>Better Estimation / Improved Test Performance / Shrinkage</p></li>
+<li><p>Fewer Features to Collect on Test Points</p></li>
+<li><p>Faster Predictions / Computational Efficiency</p></li>
+<li><p>Faster Fitting</p></li>
+</ol>
+<p>This list is not comprehensive and alternate correct answers will also receive credit.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><em>Ceteris paribus</em>, when faced with two versions of a problem, one with a high level of natural (irreducible) variability and one with a lower level of variability, which should be approached with a high-complexity (flexible) method and which should be approached with a low-complexity method? Why?</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>All else being equal, a noisier problem domain calls for a predictor that is less susceptible to noise, <em>i.e.</em>, a lower variance (lower complexity) predictor.</p>
+<p>A high variance predictor is more capable of overfitting and, in a low signal-to-noise-ratio (SNR) environment, is more prone to doing so.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Modern machine learning algorithms are often fit with <em>first-order</em> methods. Define what a <em>first-order</em> method is and explain why they are ubiquitous in machine learning. Make reference to specific algorithms, tools, and trade-offs as appropriate.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>First-order methods use gradient information to help find the optimal set of parameters (weights). They are require far fewer steps than zeroth-order (gradient free) methods, while being far faster to implement than second-order (Newton) methods and seem to fall in a sweet spot of “relatively few and relatively fast” steps. Within modern machine learning, they are particularly popular due to the use of frameworks that can automatically and efficiently compute the gradient of complex functions (auto-diff) and stochastic variants which can further improve performance.</p>
+<p>Stochastic gradient methods use a random subset of the data to approximate the full data set (“batch”) gradient at each update. The main motivation for stochastic methods is the fact they use a smaller subset of the data at each iteration, so they are much faster <em>per iteration</em>. Typically, this nets out to faster overall model fitting.</p>
+<p>More recent research has suggested that stochastic gradient methods also have some advantages in non-convex optimization as they avoid getting ‘stuck’ in local (non-global) minima due to the randomness of each step, but this is not yet fully understood.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>In the context of <em>ML Fairness</em>, one important notion of equality is a model having equal accuracy on two different sub-populations. Consider the <span class="math inline">\(F_1\)</span> score, defined as</p>
+<p><span class="math display">\[F_1 = \frac{2 \text{TP}}{2\text{TP} + \text{FP} + \text{FN}} = \frac{2}{1/\text{Precision} + 1/\text{Recall}}\]</span></p>
+<p>where Precision is <span class="math inline">\(\text{TP}/(\text{TP} + \text{FP})\)</span> and Recall is <span class="math inline">\(\text{TP}/(\text{TP} + \text{FN})\)</span></p>
+<p>Given the following two confusion matrices, does this model exhibit equal <span class="math inline">\(F_1\)</span> predictive performance? If no, how far off is it?</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="tbl1" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tbl1 table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#tbl1 thead, #tbl1 tbody, #tbl1 tfoot, #tbl1 tr, #tbl1 td, #tbl1 th {
+  border-style: none;
+}
+
+#tbl1 p {
+  margin: 0;
+  padding: 0;
+}
+
+#tbl1 .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#tbl1 .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#tbl1 .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#tbl1 .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#tbl1 .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl1 .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl1 .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl1 .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#tbl1 .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#tbl1 .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#tbl1 .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#tbl1 .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#tbl1 .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#tbl1 .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#tbl1 .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#tbl1 .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#tbl1 .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#tbl1 .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#tbl1 .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl1 .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#tbl1 .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#tbl1 .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#tbl1 .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl1 .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#tbl1 .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#tbl1 .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl1 .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl1 .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#tbl1 .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl1 .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#tbl1 .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl1 .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl1 .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl1 .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl1 .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl1 .gt_left {
+  text-align: left;
+}
+
+#tbl1 .gt_center {
+  text-align: center;
+}
+
+#tbl1 .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#tbl1 .gt_font_normal {
+  font-weight: normal;
+}
+
+#tbl1 .gt_font_bold {
+  font-weight: bold;
+}
+
+#tbl1 .gt_font_italic {
+  font-style: italic;
+}
+
+#tbl1 .gt_super {
+  font-size: 65%;
+}
+
+#tbl1 .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#tbl1 .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#tbl1 .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#tbl1 .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#tbl1 .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#tbl1 .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#tbl1 .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#tbl1 .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#tbl1 div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="gt_heading header">
+<td colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Group 1</td>
+</tr>
+<tr class="gt_col_headings gt_spanner_row even">
+<th rowspan="2" id="a::stub" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Prediction</th>
+<th colspan="2" id="Ground Truth" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+Ground Truth
+</div></th>
+</tr>
+<tr class="gt_col_headings header">
+<th id="pred_pos" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">+</th>
+<th id="pred_neg" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">-</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<th id="stub_1_1" class="gt_row gt_right gt_stub" data-quarto-table-cell-role="th" scope="row">+</th>
+<td class="gt_row gt_right" headers="stub_1_1 pred_pos">50</td>
+<td class="gt_row gt_right" headers="stub_1_1 pred_neg">20</td>
+</tr>
+<tr class="even">
+<th id="stub_1_2" class="gt_row gt_right gt_stub" data-quarto-table-cell-role="th" scope="row">-</th>
+<td class="gt_row gt_right" headers="stub_1_2 pred_pos">10</td>
+<td class="gt_row gt_right" headers="stub_1_2 pred_neg">1000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="tbl2" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tbl2 table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#tbl2 thead, #tbl2 tbody, #tbl2 tfoot, #tbl2 tr, #tbl2 td, #tbl2 th {
+  border-style: none;
+}
+
+#tbl2 p {
+  margin: 0;
+  padding: 0;
+}
+
+#tbl2 .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#tbl2 .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#tbl2 .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#tbl2 .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#tbl2 .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl2 .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl2 .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl2 .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#tbl2 .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#tbl2 .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#tbl2 .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#tbl2 .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#tbl2 .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#tbl2 .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#tbl2 .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#tbl2 .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#tbl2 .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#tbl2 .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#tbl2 .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl2 .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#tbl2 .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#tbl2 .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#tbl2 .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl2 .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#tbl2 .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#tbl2 .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl2 .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl2 .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#tbl2 .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl2 .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#tbl2 .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tbl2 .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl2 .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl2 .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tbl2 .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tbl2 .gt_left {
+  text-align: left;
+}
+
+#tbl2 .gt_center {
+  text-align: center;
+}
+
+#tbl2 .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#tbl2 .gt_font_normal {
+  font-weight: normal;
+}
+
+#tbl2 .gt_font_bold {
+  font-weight: bold;
+}
+
+#tbl2 .gt_font_italic {
+  font-style: italic;
+}
+
+#tbl2 .gt_super {
+  font-size: 65%;
+}
+
+#tbl2 .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#tbl2 .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#tbl2 .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#tbl2 .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#tbl2 .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#tbl2 .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#tbl2 .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#tbl2 .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#tbl2 div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="gt_heading header">
+<td colspan="3" class="gt_heading gt_title gt_font_normal gt_bottom_border">Group 2</td>
+</tr>
+<tr class="gt_col_headings gt_spanner_row even">
+<th rowspan="2" id="a::stub" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Prediction</th>
+<th colspan="2" id="Ground Truth" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+Ground Truth
+</div></th>
+</tr>
+<tr class="gt_col_headings header">
+<th id="pred_pos" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">+</th>
+<th id="pred_neg" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">-</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<th id="stub_1_1" class="gt_row gt_right gt_stub" data-quarto-table-cell-role="th" scope="row">+</th>
+<td class="gt_row gt_right" headers="stub_1_1 pred_pos">25</td>
+<td class="gt_row gt_right" headers="stub_1_1 pred_neg">15</td>
+</tr>
+<tr class="even">
+<th id="stub_1_2" class="gt_row gt_right gt_stub" data-quarto-table-cell-role="th" scope="row">-</th>
+<td class="gt_row gt_right" headers="stub_1_2 pred_pos">5</td>
+<td class="gt_row gt_right" headers="stub_1_2 pred_neg">100</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We see that the Precisions for each group are:</p>
+<p><span class="math display">\[\text{Precision}_1 = \frac{\text{TP}_1}{\text{TP}_1 + \text{FP}_1} = \frac{50}{50+20} = \frac{5}{7} \]</span></p>
+<p>and</p>
+<p><span class="math display">\[\text{Precision}_2 = \frac{\text{TP}_2}{\text{TP}_2 + \text{FP}_2} = \frac{25}{25+15} = \frac{5}{8} \]</span></p>
+<p>Similarly, the Recalls for each group are:</p>
+<p><span class="math display">\[\text{Recall}_1 = \frac{\text{TP}_1}{\text{TP}_1 + \text{FN}_1} = \frac{50}{50+10} = \frac{5}{6} \]</span></p>
+<p>and</p>
+<p><span class="math display">\[\text{Recall}_2 = \frac{\text{TP}_2}{\text{TP}_2 + \text{FN}_2} = \frac{25}{25+5} = \frac{5}{6} \]</span></p>
+<p>Because these two groups do not have the same precision, they do not have the same the same <span class="math inline">\(F_1\)</span> score.</p>
+<p>Specifically</p>
+<p><span class="math display">\[F_1 = \begin{cases} \frac{2}{\frac{6}{5}+\frac{7}{5}}=\frac{10}{13} &amp; \text{Group 1} \\ \frac{2}{\frac{6}{5}+\frac{8}{5}}=\frac{1}{7} &amp; \text{Group 2} \end{cases}\]</span></p>
+<p>so these are not <em>too far</em> off.</p>
+<p>The choice of which fairness metric to use (these or many others) is very problem specific.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>In your own words, define the strategy of <em>empirical risk minimization</em>. Why do we use it? What does it guarantee us? What can’t it guarantee us?</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Empirical risk minimization is the “meta-algorithm” of selecting the model from a given model class that minimizes loss on the <em>training</em> data. It guarantees minimal training error and, when the model complexity is not too high, is a good guide for minimizing test error, but it cannot <strong>guarantee</strong> low test error. (Nothing can: we only have ‘usually’ or ‘with high probability’ type guarantees.)</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>In your own words, write out a 5-fold cross-validation scheme for tuning lasso logistic regression to maximize the Matthews Correlation Coefficient (MCC). You must also include steps that guarantee an unbiased estimator of the test-set MCC.</p>
+<p>(The MCC is essentially the correlation between the predicted and true labels in a binary classification task, but that doesn’t matter for this question.)</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Something like:</p>
+<ol type="1">
+<li><p>Split training data in an 80%/20% fashion into <span class="math inline">\(\Dcal_{\text{train}}\)</span> and <span class="math inline">\(\Dcal_{\text{test}}\)</span>.</p></li>
+<li><p>Build a grid of 100 <span class="math inline">\(\lambda\)</span> values (typically log-spaced)</p></li>
+<li><p>Split <span class="math inline">\(\Dcal_{\text{train}}\)</span> into 5 equal subsets <span class="math inline">\(\Dcal_1, \dots, \Dcal_5\)</span>.</p></li>
+<li>
+<p>For each <span class="math inline">\(\lambda\)</span>, determine <span class="math inline">\(\widehat{\text{MCC}}_{\lambda}\)</span> as:</p>
+<ul>
+<li>
+<p>For <span class="math inline">\(k=1, 2, 3, 4, 5\)</span>:</p>
+<ol type="a">
+<li>Construct <span class="math inline">\(\Dcal_{-k} = \Dcal_{\text{train}} \setminus \Dcal_k\)</span>
+</li>
+<li>Fit logistic lasso regression with a penalty of <span class="math inline">\(\lambda\)</span> to <span class="math inline">\(\Dcal_{-k}\)</span>
+</li>
+<li>Compute the MCC of the resulting classifier on <span class="math inline">\(\Dcal_k\)</span> and call it <span class="math inline">\(\widehat{\text{Acc}}_{\lambda, k}\)</span>
+</li>
+</ol>
+</li>
+<li><p>Compute <span class="math inline">\(\widehat{\text{MCC}}_{\lambda} = \frac{1}{5}\sum_{i=1}^5 \widehat{\text{MCC}}_{\lambda, k}\)</span></p></li>
+</ul>
+</li>
+<li><p>Select <span class="math inline">\(\widehat{\lambda} = \argmin_{\lambda}  \widehat{\text{MCC}}_{\lambda}\)</span></p></li>
+<li><p>Refit logistic lasso regression with a penalty <span class="math inline">\(\widehat{\lambda}\)</span> to $_{}</p></li>
+<li><p>Compute the accuracy of the resulting classifier on <span class="math inline">\(\Dcal_{\text{test}}\)</span> and report it as <span class="math inline">\(\widehat{\text{MCC}}\)</span>.</p></li>
+</ol>
+<p>Here because <span class="math inline">\(\widehat{\text{MCC}}\)</span> is computed on “new” data, it is unbiased for the true test accuracy.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>he bias-variance of MSE for prediction has the form <span class="math display">\[\text{Test-MSE} = \text{Bias}^2 + \text{Variance} + \text{Irreducible Error}.\]</span> Define each of these terms and explain (in words) where they come from.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Bias: Systematic error resulting from the fact that the ‘true model’ is not within the model class.</li>
+<li>Variance: ‘Finite Data’ error resulting from the randomness in the training set.</li>
+<li>Irreducible Error: Inherent randomness of the world that even the ‘best possible’ function would be unable to predict. Alternatively, the natural randomness associated with getting different <span class="math inline">\(y\)</span>’s at the same <span class="math inline">\(\bx\)</span>.</li>
+</ul>
+<p>See notes for more.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>There are many measures of feature importance in Machine Learning. One notion, called <em>permutation feature importance</em> (PFI), compares the predictive accuracy of a model “done properly” against that same model if one of the features is randomly permuted. If the model’s performance suffers, that feature is clearly important to the model; if changing the values of a feature does not change model predictions, that feature is unimportant.</p>
+<p>Compare and contrast PFI with LOCO (Leave One Covariate Out) feature importance. Give at least one <em>pro</em> and one <em>con</em> of each method. What is a situation in which these two measures might give very different results?</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pros:</p>
+<ul>
+<li>LOCO: Easily interpreted, does only tests prediction on ‘realistic’ points, allows models to ‘substitute’ features,</li>
+<li>PFI: Does not require refitting the model <span class="math inline">\(p\)</span> times</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>LOCO: Expensive</li>
+<li>PFI: Tests models on ‘unrealistic’ data points by breaking correlations in <span class="math inline">\(\bX\)</span>. You can wind up judging a model based on how well it can predict the earnings of a 7 year old with a PhD.</li>
+</ul>
+<p>Scenario:</p>
+<ul>
+<li>Highly correlated / replaceable features. PFI will get confused by breaking the correlations while LOCO will happily ‘replace’ the left out feature by its correlated pair.</li>
+</ul>
+<p>Alternate correct answers will be accepted.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Given the following data, draw the decision boundary estimated by a maximum margin classifier and mark the support points by circling them.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="midterm_fall_2026_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Something like this:</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="midterm_fall_2026_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Suppose you have been asked to create a prediction tool to help students decide whether to drop a course in which they are struggling. After conferring with the Registrar and the Bursar, you have formalized the following set of outcomes:</p>
+<ul>
+<li>If a student drops the course, they will have to pay $3,000 to take an alternative course next semester, but they will still graduate on time.</li>
+<li>If a student stays in the course and fails it, they will have to retake it next year, delaying their graduation by a year and costing them $50,000 in lost earnings.</li>
+<li>There is no marginal cost to a student who stays in a course and passes it.</li>
+</ul>
+<p>Given these outcomes, what decision threshold (predicted probability of failing the course) should you use for your classifier? Make sure to show your work.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Suppose a student has a probability <span class="math inline">\(p\)</span> of failing the course. If they stay in the course, they have an expected cost of:</p>
+<p><span class="math display">\[p * 50000 + (1-p) * 0 = 50000p\]</span></p>
+<p>If they drop the course, they have a fixed cost of 3000. Equating these two, we see that the prediction threshold should be <span class="math inline">\(p = frac{3}{50} = 6\%\)</span>. In this case, the adverse impact of failing the course and staying another year is so high that the model will encourage students to drop if they are even remotely in danger.</p>
+<p>A more realistic scenario would also need to balance other factors, including the possibility of failing next semester, but this is a very simplified case.</p>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Explain, using the principles developed throughout this course, why OLS remains an important and popular predictor for many problems. Make sure to consider all aspects of the decision to use OLS, including (but not limited to): computational concerns, data dimensions (<span class="math inline">\(n, p\)</span>), the MSE loss function, the suitability of linearity as a modeling choice.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>OLS remains and important predictor for many reasons, including:</p>
+<ul>
+<li><p>It’s computationally quite nice. It has a closed form solution, is convex (if you want to use first-order methods), and relies on a <em>deep</em> well of numerical linear algebra tools.</p></li>
+<li><p>Because it fits a linear model, it’s a low-variance method, so it works well for problems where you don’t have ‘big data’. In particular, while it requires <span class="math inline">\(n &gt; p\)</span>, it doesn’t require <span class="math inline">\(n \gg p\)</span>. This is particularly important for problems where data collection is expensive.</p></li>
+<li><p>The MSE loss isn’t too realistic for any particular problem, but it is a reasonably accurate proxy for a wide range of problems where the loss is symmetric and ‘hurts more’ the further away from zero you get.</p></li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Modern multi-layer (deep) neural networks are formed by composing a series of linear and non-linear (`activation’) terms. <em>E.g.</em>,</p>
+<p><span class="math display">\[ \hat{y} = f_0(f_{1, 1}(f_{1, 1, 1}(\bX), f_{1,1,2}(\bX)), f_{1,2}(f_{1,2,1}(\bX), f_{1,2,2}(\bX)))\]</span></p>
+<p>where each <span class="math inline">\(f(\cdot)\)</span> is of the form <span class="math inline">\((\bX\bw + b)_+\)</span> - that is, multiply <span class="math inline">\(\bX\)</span> by some vector of weights <span class="math inline">\(\bw\)</span>, add an offset term <span class="math inline">\(b\)</span>, and set negative elements to zero. (Real networks typically have many more layers and inputs to each layer.)</p>
+<p>Using the principles discussed in this course, what can you infer about the behavior of this type of system? When will it be successful and when will it struggle? What does this tell you about the inputs and scenarios required to build and successfully deploy this type of model?</p>
+<p><em>Hint</em>: Recall that non-linear functions of linear inputs are non-linear.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There are many possible valid answers and I’m not looking for anything too specific, but I would expect you to say things like:</p>
+<ul>
+<li>highly-nonlinear</li>
+<li>high variance, low bias</li>
+<li>needs lots of training data</li>
+<li>can fit almost any pattern with enough data</li>
+<li>slow to fit because (very) non-convex</li>
+</ul>
+<p>The combination of big model + lots of data + slow to fit is why the “AI Data Center” discourse has taken over the world of late.</p>
+</div>
+</div>
+</div>
+</li>
+</ol></section><section id="long-answer-24-points" class="level2"><h2 class="anchored" data-anchor-id="long-answer-24-points">Long Answer (24 points)</h2>
+<p>Consider the scenario below in which I describe a hypothetical application of ML. There are (at least) 5 issues in how the ML system is developed, tested, and deployed. Clearly identify four distinct issues and, for each issue you identify, describe:</p>
+<ul>
+<li>The mistake that was made (2 points)</li>
+<li>The likely adverse impact arising from the mistake (2 points)</li>
+<li>What should have been done instead (2 points)</li>
+</ul>
+<p>(This is what lawyers might call an “Issue Spotter” question.)</p>
+<p><strong>Scenario</strong> Credit Modeling for a Buy Now, Pay Later company.</p>
+<p>To automate instant point-of-sale financing decisions, ManeLine Credit—a fast-growing Buy Now, Pay Later (BNPL)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> lender—tasked its Risk Modeling team with building a two-stage underwriting pipeline:</p>
+<p>These models are designed to be deployed jointly. When a potential customer requests a BNPL loan, the Stage 1 model first determines whether they should be given a loan; if approved, the Stage 2 model determines the amount of the loan for which they are approved.</p>
+<p>To construct an appropriate training dataset, the data engineers pulled 150,000 historical loans originated between 2023 and 2025, a period in which roughly 3% ended in default. Among those loans that defaulted, the dollar losses exhibited a heavy right tail driven by a small fraction of large, unrecovered balances. Recognizing that market conditions have changed over time, the team decided to partition the data strictly by origination date—assigning 2023–2024 loans to the training set and reserving 2025 loans for a temporal holdout test set—while ensuring repeat borrowers were grouped exclusively into one partition so no customer appeared in both splits to minimize the chance of data leakage.</p>
+<p>Before partitioning the records, the data engineering team ran an automated preprocessing script across the full 150,000-loan table to standardize continuous predictors (such as cart size, account tenure, and checkout velocity) to zero mean and unit variance, while imputing missing external credit-bureau scores with the dataset’s global median. An important feature for this model is the identity of the retailer at which the purchase is being made. To handle this high-cardinality predictor (<span class="math inline">\(\approx\)</span> 15,000 distinct <code>merchant_id</code>s) without exploding the design matrix, the engineers replaced each retailer ID with its smoothed historical default rate computed over the entire archive. Once the temporal train/test split was executed, the team carefully stripped out all post-origination collections flags, manual fraud-review timestamps, and downstream payment-reminder indicators so that only features strictly observable at the time of checkout were included in the design matrix, giving a final set of 500 usable features.</p>
+<p>To build the Stage 1 classifier (default model), the team trained a penalized logistic regression model using 5-fold cross-validation on the 2023–2024 training set to select the regularization parameter <span class="math inline">\(\lambda\)</span> via the one-standard-error rule. Examining the model more closely, the team found that their regularized logistic model achieved 89.4% accuracy at a 50% decision threshold. While the team considered optimizing the decision threshold, they ultimately decided that the Stage 2 model was sufficient to account for the asymmetric loss associated with customer defaults. Knowing that logistic regression output is not necessarily well-calibrated, the team pooled the out-of-fold validation predictions across all five folds, fit an isotonic regression calibrator to map logistic regression scores to observed default probabilities, and then evaluated those (re-)calibrated out-of-fold predictions to report a final <span class="math inline">\(F_1\)</span> score that was nearly optimal.</p>
+<p>For the Stage 2 loss-severity model, the team trained exclusively on the defaulted loans in the training set. They selected a Generalized Additive Model (GAM) with cubic regression splines (<span class="math inline">\(k = 40\)</span> basis functions on every continuous predictor) to capture non-linear relationships between cart size and recovery amounts and used a gamma loss function to address the moderate skewness in default amounts. To select the flexibility of the GAM, the team adjusted the spline smoothing penalties until the in-sample <span class="math inline">\(R^2\)</span> reached 86% and RMSE of $207.15, arguing that high explanatory power on historical defaults was essential for pricing risk. While the GAM performance impressed, the team wanted to verify that a GAM was the best performing model for this data. To do this, they evaluated five distinct regression models (Gamma-Ridge, Gamma-Lasso, Gamma-GAM, Random Forests, and <code>xgboost</code>) across a wide range of different tuning parameters. The RMSE of each model/parameter combination was calculated on the the 2025 holdout set. Somewhat disappointingly, <code>xgboost</code> with a high number of rounds achieved an optimal holdout loss of $112.40. Recognizing that halving the prediction error was a material improvement in model quality and worth the loss of interpretability, the team reported this holdout RMSE of $112.40 to executive leadership in order to get final approval for the two-stage credit modeling framework.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Some possible issues include:</p>
+<ul>
+<li>Data pre-processing should be done <em>post</em> split to avoid leakage. In particular, median imputation and target encoding of the merchant ID can lead to over-fitting.</li>
+<li>Use of Accuracy as a measure for heavily unbalanced data in Stage 1 is misleading. 89.4% accuracy is actually not so impressive give that there is a base rate of 97% non-default.</li>
+<li>While a Stage 2 model is used, it is still appropriate to tune a decision threshold here. No business wants to make a loan with a 50% loss probability, even if the loss might be limited.</li>
+<li>Recalibration should be done on a new data split, otherwise the fact that the model is calibrated is trivial (overfit).</li>
+<li>Tuning the second stage for <em>in-sample</em> performance is a recipie for overfitting. Some sort of internal cross-validation should be used here.</li>
+<li>The in-sample loss from Stage 2 is not a good estimate of future test error, particulary for a high-variance / high-capacity model like <code>xgboost</code>
+</li>
+</ul>
+<p>There are several possible correct answers here, and valid responses beyond these will also be accepted.</p>
+</div>
+</div>
+</div>
+
+
+</section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+<ol>
+<li id="fn1">
+<p>BNPL companies provide short-term loans associated with individual purchases. You may have seen BNPL from lenders like Affirm, Afterpay, Klarna when purchasing items online.</p>
+<ul>
+<li>At checkout, incoming transactions first pass through a Stage 1 Default Classifier to estimate the probability <span class="math inline">\(\hat{p}\)</span> that a borrower will fail to repay within 90 days either in full or in part (“default”).</li>
+<li>For loans that do default, a Stage 2 Loss-Severity Regression model predicts the total unrecovered dollar loss (<span class="math inline">\(Y_{\text{loss}} \ge 0\)</span>) so the system can dynamically cap credit limits.</li>
+</ul>
+<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a>
+</li>
+</ol></section></div></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-weylandt\.com\/STAT3106\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/notes/exams/midterm_fall_2026.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/notes/exams/midterm_fall_2026.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

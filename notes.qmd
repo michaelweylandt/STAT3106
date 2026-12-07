@@ -77,3 +77,8 @@ N <- 0
 - `r N <- N+1; notes_link(N)`
 - `r N <- N+1; notes_link(N)`
 
+
+### Exam Solutions
+
+- [Exam Solutions (Fall 2026)](./notes/exams/midterm_fall_2026.qmd)
+
