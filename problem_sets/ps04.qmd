@@ -1,6 +1,318 @@
 ---
-lab_num: "`r ps <- 4; ps`"
+ps_num: "`r ps <- 4; ps`"
+ps_title: "Neural Network Methods"
 ---
+
 
 {{< include _setup.qmd >}}
 
+## Introduction  {.unnumbered}
+
+In this final problem set, you will apply neural network models to several of
+the tasks we have already studied in this course. These neural methods are
+rapidly changing the engineering process of machine learning, so you will also
+practice adapting existing public models to a task of interest ('fine-tuning')
+and reading and interpreting current research literature to assess the latest
+developments. 
+
+
+## Data Files  {.unnumbered}
+
+TBD
+
+
+## Review: ML Foundations and Regression (15 points) {#q1}
+
+Answer the following short answer questions, worth three points each: 
+
+1. Define *inductive bias* and give an example of the sort of biases we might
+   build into a neural network to take advantage of important domain knowledge
+   and modeling choices. Your example must be on a topic *not* discussed in 
+   class, so it should not be *image* or *text* data. 
+   
+2. In class we discussed *self*-attention as a key component of transformers.
+   What is *cross*-attention? Give two examples of situations in which it would
+   be useful.
+
+3. When an LLM samples the next token, the sampling is controlled by a 
+   *temperature* parameter. (It has basically nothing to do with thermal energy
+   at this point, but it is mathematically similar to some ideas in statistical
+   mechanics.) Explain what temperature does and discuss situations in which
+   one would like it to be higher or lower. 
+
+4. A new-ish advance in LLMs is the use of *test-time compute*. Explain this 
+   concept in your own words and relate it to a user-visible setting in most
+   LLM interfaces.
+
+5. Recently, "agents" have become an exciting topic in machine learning. Despite
+   this surge in interest, agents are fundamentally a relatively simple idea,
+   powered by a very powerful idea (LLMs). 
+   
+   Read the following series of Substack posts for backgrounds on agents, 
+   harnesses, tools, *etc.*:
+   
+   - <https://substack.hadley.nz/p/what-is-an-agent>
+   - <https://substack.hadley.nz/p/your-llm-cant-math-and-thats-ok>
+   - <https://substack.hadley.nz/p/a-coding-agent-is-six-functions-in>
+   - <https://substack.hadley.nz/p/help-my-coding-agent-can-run-code>
+   - <https://substack.hadley.nz/p/auto-mode-knows-its-dangerous-and>
+   
+   In these, Hadley Wickham argues that "an agent is six functions in a 
+   trenchcoat". Explain this claim in your own words and describe a (hypothetical)
+   tool that you would provide an agent with to make it more productive on a 
+   task you regularly deal with and would like to automate. 
+   
+   *NB*: You do not need to implement such a tool. Just describe it and explain
+   how it would work and why it would be useful / powerful for an agent.
+
+## Advances in Machine Learning (15 points) {#q2}
+
+Machine learning research is typically published as *conference papers*. These
+are relatively short (6-10 page, typically 8) papers describing recent advances.
+Because these papers are presented at large in-person conferences, the review
+cycle is much shorter than typical (journal-based) academic publication 
+timelines. This helps the field to move rapidly and provides for near 
+instantaneous dissemination of the latest advances.[^labs] Because the nature of
+'good research' in ML is constantly changing, these conferences regularly
+experiment with new publication formats. 
+
+Recently, the **International Conference on Learning Representations** (ICLR)
+introduced a "blog track" where authors could submit a more informal write-up
+of an interesting idea. While these submissions are expected to have clear 
+exposition and creative new ideas, they were not required to have the full 
+suite of experiments and/or theoretical results that might accompany a more
+traditional paper. 
+
+### Summarize a Blog Track Submission (5 Points)
+
+Review the list of blog track submissions at the most recent ICLR: 
+
+- <https://iclr-blogposts.github.io/2026/blog/2026/>
+
+Select a title that seems interesting to you, read it, and provide a summary. 
+Your summary should be relatively short (roughly 750-1000 words
+or the length of a New York *Times* editorial) and accessible to anyone who has
+taken this class. You do not need to dive deeply into the arguments, but you
+should explain the key ideas using the frameworks and concepts we have developed
+over the course of this semester. If there are aspects of the blog post's 
+arguments that you find underdeveloped, be sure to note them. 
+
+[^labs]: At least, this is true for _academic_ research. The research produced
+by for-profit entities is typically not shared openly (despite the name 
+**Open**AI) with the broader ML community. 
+
+
+### Write Your Own a Blog Track Submission (10 Points)
+
+Next, you will write your own 'blog track' submission. Rather than requiring
+original research, your blog post will be an accessible summarization of an
+existing conference publication. 
+
+1. Identify a recent machine learning publication on a topic of interest to you.
+   This should be an accepted publication at a major machine learning conference
+   such as ICLR, NeurIPS, ICML, AAAI, or UAI. If you find an interesting paper
+   that was published elsewhere, please confirm with the instructor or TA that
+   it suffices. (We'll be pretty generous in approving alternative venues, but
+   the ML world is full of grifters and you might not have the 'spidey-sense' to
+   identify bogus work just yet.)
+   
+2. Read the paper and write a blog post summarizing the work. Make sure to
+   include relevant background, describe the contributions of the paper in 
+   (non-technical) detail, and evaluate the evidence the authors provide in
+   support of their findings. (This may be theoretical or experimental.) As you
+   do so, make sure to evaluate the work *critically* (but not harshly), taking
+   explicit note of places where you feel the argument is incomplete or 
+   underdeveloped.
+
+## Tabular Foundation Models (15 points) {#q3}
+
+While the 'buzziest' advances in neural methods have come from image and text
+data, recent advances have started to make neural methods competitive with the
+best general purpose tabular models. 
+
+### Explain (5 Points)
+
+Read the original paper describing tabular foundation models, which can be
+found at <https://www.nature.com/articles/s41586-024-08328-6>. 
+([This book](https://tabularfoundationmodels.com/) may also be helpful, but
+take it with a grain of salt.) Briefly explain TabPFNs in your own words, 
+explaining how they work and how they hope to navigate the various challenges 
+associated with applying neural methods to arbitrary tabular data. 
+
+### Compare (10 Points)
+
+Compare the performance of a TabPFN with the other models we have covered in 
+this course on *at least two* data sets from prior assignments. Make sure to 
+compare on:
+
+i) Predictive accuracy
+ii) Interpretability
+iii) Computational costs
+
+## Fine Tuning Existing Models (15 points) {#q4}
+
+Training a complex neural network from scratch can be quite expensive, so it is
+common to use a public 'base' general-purpose model and fine-tune it for a 
+particular task. The website HuggingFace (https://huggingface.co/models) makes
+many such base models available. 
+
+There are two general approaches to fine-tuning: 
+
+There are two common ways to adapt a pre-trained model:
+
+- Feature Extraction ("Linear Probing"): Freeze the pre-trained backbone weights
+  (everything except the last layer) and train only the newly added 
+  classification head. In this case, we are relying on the models pre-existing
+  feature engineering capability and just training a new classifier using the
+  existing engineering. 
+
+- Full Fine-Tuning: Allow all weights to be updated iteratively as in 'normal'
+  model training. Here the pre-trained model essentially gives the training
+  process a very good starting point from which we only need to make slight
+  modifications, rather than starting completely from scratch. In this context,
+  we typically use a *very small* learning rate so that the final fine-tuned
+  model does not stray too far from the general purpose base model. 
+  
+To keep this CPU-friendly, we will use `prajjwal1/bert-tiny` 
+(a compact 4.4M-parameter BERT model) on the `rotten_tomatoes` movie review 
+sentiment dataset. This is a simple binary classificaiton task (good or bad 
+review). 
+
+This Python code may prove a useful starting point: 
+
+```{python}
+#| eval: false
+from datasets import load_dataset
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+# Load and subsample for fast CPU execution
+ds = load_dataset("rotten_tomatoes")
+train_ds = ds["train"].shuffle(seed=3106).select(range(1000))
+test_ds  = ds["test"].shuffle(seed=3106).select(range(500))
+
+model_name = "prajjwal1/bert-tiny"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+def tokenize(batch):
+    return tokenizer(batch["text"], truncation=True, padding=True, max_length=64)
+
+train_tok = train_ds.map(tokenize, batched=True)
+test_tok  = test_ds.map(tokenize, batched=True)
+
+model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+
+# Freeze the pre-trained backbone
+for p in model.bert.parameters():
+    p.requires_grad = False
+```
+
+### Acquire Basic Model (5 Points)
+
+Download the basic `BERT-tiny` model and get it running on your computer. In
+the set-up above, it is intialize with an (essentially random) final layer. 
+How does it perform on the classification task? Why is this expected? 
+
+### Fine-Tune and Analyze Results (5 Points)
+
+Now fine-tune the model (adjusting only that final layer) and see what 
+performance can be achieved. Make sure to use good data hygiene to ensure you
+do not overestimate the model's performance. 
+
+### Interpretation (5 points)
+
+Answer the following two questions: 
+
+- Why is training a linear head on top of a frozen pre-trained backbone so much 
+  faster and less prone to overfitting on 1,000 examples than training a neural
+  network from scratch?
+
+- Give a concrete example of a domain or task where a frozen general-purpose 
+  English backbone like `bert-tiny` would likely perform poorly, and briefly 
+  explain why.
+
+## Training (Small) Models from Scratch (15 points) {#q5}
+
+In this final question, you will train a very simple image model from scratch.
+Specifically, you will build classifiers for the
+[Fashion-MNIST](https://en.wikipedia.org/wiki/Fashion-MNIST) data set, with the
+aim of identifying what type of clothing (pants, shirts, *etc*) appears in an
+image. 
+
+We will specifically compare two different models: 
+
+- A basic neural network (multi-layer perceptron) 
+- A more modern convolution neural network which is designed to specifically
+  take advantage of all we know about image data. 
+  
+This Python code will help you get started: 
+
+```{python}
+#| eval: false
+import torch
+from torch.utils.data import DataLoader, Subset
+from torchvision import datasets, transforms
+
+transform = transforms.ToTensor()
+full_train = datasets.FashionMNIST(root="./data", train=True, download=True, transform=transform)
+full_test  = datasets.FashionMNIST(root="./data", train=False, download=True, transform=transform)
+
+# Use a smaller subset of the data to make things run faster. You should adjust
+# these numbers to be as large as possible, while keeping compute time reasonable
+n_train = 10000
+n_test = 2000
+g = torch.Generator().manual_seed(3106)
+train_idx = torch.randperm(len(full_train), generator=g)[:n_train]
+test_idx  = torch.randperm(len(full_test), generator=g)[:n_test]
+
+train_loader = DataLoader(Subset(full_train, train_idx), batch_size=64, shuffle=True)
+test_loader  = DataLoader(Subset(full_test, test_idx), batch_size=256, shuffle=False)
+```
+
+### Training an MLP (5 Points)
+
+Build and train a simple MLP from scratch that flattens each 28x28 image into a 
+784-element vector, passes it through two hidden layers with ReLU activations 
+(*e.g.*, 784 -> 128 -> 64 -> 10 but you can play around with the internal 
+architecture), and outputs 10 class logits. Train it for 5 to 8
+epochs (SGD cycles) using `CrossEntropyLoss` and `Adam`. Report:
+
+- Total number of trainable parameters,
+- Wall-clock training time,
+- Training and test accuracy across epochs (a brief table or plot is fine), and
+- Final out-of-sample test accuracy.
+
+Your favorite LLM will be helpful for putting the necessary pieces into place.
+
+### Convolutional Neural Network (6 points)
+
+Build and train a small CNN from scratch with at least two convolutional layers, 
+*e.g.*,
+
+- `Conv2d(1, 16, kernel_size=3, padding=1)` -> `ReLU` -> `MaxPool2d(2)`, 
+- followed by `Conv2d(16, 32, kernel_size=3, padding=1)` -> `ReLU` -> `MaxPool2d(2)`,
+- then `Flatten` -> `Linear` -> `10`). 
+
+Train it for the same number of epochs with the same optimizer and loss as the
+MLP in the previous step. Report:
+
+- Total number of trainable parameters,
+- Wall-clock training time, and
+- Training and test accuracy across epochs (a brief table or plot is fine), and
+- Final out-of-sample test accuracy.
+
+As before, use your favorite LLM to help with the coding details and feel free
+to play around with the specific architecture. 
+
+### Interpretation (4 points)
+
+Answer the following two questions (2 points each):
+
+- Compare the MLP and CNN in terms of parameter count, wall-clock training time,
+  and test accuracy. 
+  
+  Why is the CNN able to achieve better performance with substantially fewer 
+  parameters? Explain in terms of weight sharing and spatial inductive bias.
+
+- Compute the confusion matrix on the test set for your CNN. Which pairs of 
+  clothing categories does the model confuse most often? 
+  Does this make intuitive sense given 28x28 grayscale images?

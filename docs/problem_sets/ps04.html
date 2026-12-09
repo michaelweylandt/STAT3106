@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>STAT 3106 Problem Set #4 – STAT 3106</title>
+<title>STAT 3106 Problem Set #4: Neural Network Methods – STAT 3106</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -67,7 +102,32 @@ ul.task-list li input[type="checkbox"] {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 </head>
 <body class="floating nav-fixed quarto-light">
 
@@ -110,18 +170,55 @@ ul.task-list li input[type="checkbox"] {
       </div> <!-- /container-fluid -->
     </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data-files" id="toc-data-files" class="nav-link" data-scroll-target="#data-files">Data Files</a></li>
+  <li><a href="#q1" id="toc-q1" class="nav-link" data-scroll-target="#q1"><span class="header-section-number">1</span> Review: ML Foundations and Regression (15 points)</a></li>
+  <li>
+<a href="#q2" id="toc-q2" class="nav-link" data-scroll-target="#q2"><span class="header-section-number">2</span> Advances in Machine Learning (15 points)</a>
+  <ul class="collapse">
+<li><a href="#summarize-a-blog-track-submission-5-points" id="toc-summarize-a-blog-track-submission-5-points" class="nav-link" data-scroll-target="#summarize-a-blog-track-submission-5-points"><span class="header-section-number">2.1</span> Summarize a Blog Track Submission (5 Points)</a></li>
+  <li><a href="#write-your-own-a-blog-track-submission-10-points" id="toc-write-your-own-a-blog-track-submission-10-points" class="nav-link" data-scroll-target="#write-your-own-a-blog-track-submission-10-points"><span class="header-section-number">2.2</span> Write Your Own a Blog Track Submission (10 Points)</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#q3" id="toc-q3" class="nav-link" data-scroll-target="#q3"><span class="header-section-number">3</span> Tabular Foundation Models (15 points)</a>
+  <ul class="collapse">
+<li><a href="#explain-5-points" id="toc-explain-5-points" class="nav-link" data-scroll-target="#explain-5-points"><span class="header-section-number">3.1</span> Explain (5 Points)</a></li>
+  <li><a href="#compare-10-points" id="toc-compare-10-points" class="nav-link" data-scroll-target="#compare-10-points"><span class="header-section-number">3.2</span> Compare (10 Points)</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#q4" id="toc-q4" class="nav-link" data-scroll-target="#q4"><span class="header-section-number">4</span> Fine Tuning Existing Models (15 points)</a>
+  <ul class="collapse">
+<li><a href="#acquire-basic-model-5-points" id="toc-acquire-basic-model-5-points" class="nav-link" data-scroll-target="#acquire-basic-model-5-points"><span class="header-section-number">4.1</span> Acquire Basic Model (5 Points)</a></li>
+  <li><a href="#fine-tune-and-analyze-results-5-points" id="toc-fine-tune-and-analyze-results-5-points" class="nav-link" data-scroll-target="#fine-tune-and-analyze-results-5-points"><span class="header-section-number">4.2</span> Fine-Tune and Analyze Results (5 Points)</a></li>
+  <li><a href="#interpretation-5-points" id="toc-interpretation-5-points" class="nav-link" data-scroll-target="#interpretation-5-points"><span class="header-section-number">4.3</span> Interpretation (5 points)</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#q5" id="toc-q5" class="nav-link" data-scroll-target="#q5"><span class="header-section-number">5</span> Training (Small) Models from Scratch (15 points)</a>
+  <ul class="collapse">
+<li><a href="#training-an-mlp-5-points" id="toc-training-an-mlp-5-points" class="nav-link" data-scroll-target="#training-an-mlp-5-points"><span class="header-section-number">5.1</span> Training an MLP (5 Points)</a></li>
+  <li><a href="#convolutional-neural-network-6-points" id="toc-convolutional-neural-network-6-points" class="nav-link" data-scroll-target="#convolutional-neural-network-6-points"><span class="header-section-number">5.2</span> Convolutional Neural Network (6 points)</a></li>
+  <li><a href="#interpretation-4-points" id="toc-interpretation-4-points" class="nav-link" data-scroll-target="#interpretation-4-points"><span class="header-section-number">5.3</span> Interpretation (4 points)</a></li>
+  </ul>
+</li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/problem_sets/ps04.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/problem_sets/ps04.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<h1 class="title">STAT 3106 Problem Set #4</h1>
+<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title">STAT 3106 Problem Set #4: Neural Network Methods</h1>
 </div>
 
 
 
-<div class="quarto-title-meta column-page">
+<div class="quarto-title-meta column-page-right">
 
     
   
@@ -132,12 +229,214 @@ ul.task-list li input[type="checkbox"] {
 
 </header><ul>
 <li>Problem Set Assigned: Monday November 23</li>
-<li><strong>Due Date: Friday December 18 at 5:00PM on Canvas/Courseworks</strong></li>
+<li>
+<strong>Due Date: Friday December 18 at 5:00PM on Canvas/Courseworks</strong><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled" title="Submission Instructions">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Submission Instructions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Submit your assignment as a PDF on Canvas/Courseworks.</p>
+<p>Please observe the following guidelines when submitting an assignment:</p>
+<ol type="1">
+<li>Use 10-12 point font, 1.25 or 1.5-spaced.</li>
+<li>Each problem should start on a new page. It is allowed, but not required, for subparts to start a new page, <em>e.g.</em>, you do not need a page break before starting 2(b), but you do need a page break before starting 2(a).</li>
+<li>When including code alongside a submission, run it through a code formatting tool and keep lines to no more than 80 characters so they don’t run off the end of the page. Unintelligible code is presumtively incorrect.</li>
+<li>Figures and tables should have proper titles, axis labels, units, <em>etc.</em>
+</li>
+</ol>
+<p>You can use any formatting engine you prefer (<code>jupyter</code>, <code>R Markdown</code>, <em>etc</em>), but I recommend <a href="https://quarto.org/"><code>Quarto</code></a>.</p>
+<p>Examples:</p>
+<ul>
+<li><p><code>R</code>-focused: <a href="https://raw.githubusercontent.com/michaelweylandt/STAT3106/refs/heads/main/problem_sets/ps_example_r.qmd">Source</a> and <a href="./ps_example_r.pdf">Output</a></p></li>
+<li><p><code>python</code>-focused: <a href="https://raw.githubusercontent.com/michaelweylandt/STAT3106/refs/heads/main/problem_sets/ps_example_py.qmd">Source</a> and <a href="./ps_example_py.pdf">Output</a></p></li>
+</ul>
+<p>You may work with as many classmates as you wish, but please note the names of classmates with whom you collaborated.</p>
+</div>
+</div>
+<p><span class="math display">\[\newcommand{\bx}{\mathbf{x}} \newcommand{\V}{\mathbb{V}} \newcommand{\E}{\mathbb{E}} \newcommand{\P}{\mathbb{P}}\]</span></p>
+<section id="introduction" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
+<p>In this final problem set, you will apply neural network models to several of the tasks we have already studied in this course. These neural methods are rapidly changing the engineering process of machine learning, so you will also practice adapting existing public models to a task of interest (‘fine-tuning’) and reading and interpreting current research literature to assess the latest developments.</p>
+</section><section id="data-files" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="data-files">Data Files</h2>
+<p>TBD</p>
+</section><section id="q1" class="level2" data-number="1"><h2 data-number="1" class="anchored" data-anchor-id="q1">
+<span class="header-section-number">1</span> Review: ML Foundations and Regression (15 points)</h2>
+<p>Answer the following short answer questions, worth three points each:</p>
+<ol type="1">
+<li><p>Define <em>inductive bias</em> and give an example of the sort of biases we might build into a neural network to take advantage of important domain knowledge and modeling choices. Your example must be on a topic <em>not</em> discussed in class, so it should not be <em>image</em> or <em>text</em> data.</p></li>
+<li><p>In class we discussed <em>self</em>-attention as a key component of transformers. What is <em>cross</em>-attention? Give two examples of situations in which it would be useful.</p></li>
+<li><p>When an LLM samples the next token, the sampling is controlled by a <em>temperature</em> parameter. (It has basically nothing to do with thermal energy at this point, but it is mathematically similar to some ideas in statistical mechanics.) Explain what temperature does and discuss situations in which one would like it to be higher or lower.</p></li>
+<li><p>A new-ish advance in LLMs is the use of <em>test-time compute</em>. Explain this concept in your own words and relate it to a user-visible setting in most LLM interfaces.</p></li>
+<li>
+<p>Recently, “agents” have become an exciting topic in machine learning. Despite this surge in interest, agents are fundamentally a relatively simple idea, powered by a very powerful idea (LLMs).</p>
+<p>Read the following series of Substack posts for backgrounds on agents, harnesses, tools, <em>etc.</em>:</p>
+<ul>
+<li><a href="https://substack.hadley.nz/p/what-is-an-agent" class="uri">https://substack.hadley.nz/p/what-is-an-agent</a></li>
+<li><a href="https://substack.hadley.nz/p/your-llm-cant-math-and-thats-ok" class="uri">https://substack.hadley.nz/p/your-llm-cant-math-and-thats-ok</a></li>
+<li><a href="https://substack.hadley.nz/p/a-coding-agent-is-six-functions-in" class="uri">https://substack.hadley.nz/p/a-coding-agent-is-six-functions-in</a></li>
+<li><a href="https://substack.hadley.nz/p/help-my-coding-agent-can-run-code" class="uri">https://substack.hadley.nz/p/help-my-coding-agent-can-run-code</a></li>
+<li><a href="https://substack.hadley.nz/p/auto-mode-knows-its-dangerous-and" class="uri">https://substack.hadley.nz/p/auto-mode-knows-its-dangerous-and</a></li>
+</ul>
+<p>In these, Hadley Wickham argues that “an agent is six functions in a trenchcoat”. Explain this claim in your own words and describe a (hypothetical) tool that you would provide an agent with to make it more productive on a task you regularly deal with and would like to automate.</p>
+<p><em>NB</em>: You do not need to implement such a tool. Just describe it and explain how it would work and why it would be useful / powerful for an agent.</p>
+</li>
+</ol></section><section id="q2" class="level2" data-number="2"><h2 data-number="2" class="anchored" data-anchor-id="q2">
+<span class="header-section-number">2</span> Advances in Machine Learning (15 points)</h2>
+<p>Machine learning research is typically published as <em>conference papers</em>. These are relatively short (6-10 page, typically 8) papers describing recent advances. Because these papers are presented at large in-person conferences, the review cycle is much shorter than typical (journal-based) academic publication timelines. This helps the field to move rapidly and provides for near instantaneous dissemination of the latest advances.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Because the nature of ‘good research’ in ML is constantly changing, these conferences regularly experiment with new publication formats.</p>
+<p>Recently, the <strong>International Conference on Learning Representations</strong> (ICLR) introduced a “blog track” where authors could submit a more informal write-up of an interesting idea. While these submissions are expected to have clear exposition and creative new ideas, they were not required to have the full suite of experiments and/or theoretical results that might accompany a more traditional paper.</p>
+<section id="summarize-a-blog-track-submission-5-points" class="level3" data-number="2.1"><h3 data-number="2.1" class="anchored" data-anchor-id="summarize-a-blog-track-submission-5-points">
+<span class="header-section-number">2.1</span> Summarize a Blog Track Submission (5 Points)</h3>
+<p>Review the list of blog track submissions at the most recent ICLR:</p>
+<ul>
+<li><a href="https://iclr-blogposts.github.io/2026/blog/2026/" class="uri">https://iclr-blogposts.github.io/2026/blog/2026/</a></li>
+</ul>
+<p>Select a title that seems interesting to you, read it, and provide a summary. Your summary should be relatively short (roughly 750-1000 words or the length of a New York <em>Times</em> editorial) and accessible to anyone who has taken this class. You do not need to dive deeply into the arguments, but you should explain the key ideas using the frameworks and concepts we have developed over the course of this semester. If there are aspects of the blog post’s arguments that you find underdeveloped, be sure to note them.</p>
+</section><section id="write-your-own-a-blog-track-submission-10-points" class="level3" data-number="2.2"><h3 data-number="2.2" class="anchored" data-anchor-id="write-your-own-a-blog-track-submission-10-points">
+<span class="header-section-number">2.2</span> Write Your Own a Blog Track Submission (10 Points)</h3>
+<p>Next, you will write your own ‘blog track’ submission. Rather than requiring original research, your blog post will be an accessible summarization of an existing conference publication.</p>
+<ol type="1">
+<li><p>Identify a recent machine learning publication on a topic of interest to you. This should be an accepted publication at a major machine learning conference such as ICLR, NeurIPS, ICML, AAAI, or UAI. If you find an interesting paper that was published elsewhere, please confirm with the instructor or TA that it suffices. (We’ll be pretty generous in approving alternative venues, but the ML world is full of grifters and you might not have the ‘spidey-sense’ to identify bogus work just yet.)</p></li>
+<li><p>Read the paper and write a blog post summarizing the work. Make sure to include relevant background, describe the contributions of the paper in (non-technical) detail, and evaluate the evidence the authors provide in support of their findings. (This may be theoretical or experimental.) As you do so, make sure to evaluate the work <em>critically</em> (but not harshly), taking explicit note of places where you feel the argument is incomplete or underdeveloped.</p></li>
+</ol></section></section><section id="q3" class="level2" data-number="3"><h2 data-number="3" class="anchored" data-anchor-id="q3">
+<span class="header-section-number">3</span> Tabular Foundation Models (15 points)</h2>
+<p>While the ‘buzziest’ advances in neural methods have come from image and text data, recent advances have started to make neural methods competitive with the best general purpose tabular models.</p>
+<section id="explain-5-points" class="level3" data-number="3.1"><h3 data-number="3.1" class="anchored" data-anchor-id="explain-5-points">
+<span class="header-section-number">3.1</span> Explain (5 Points)</h3>
+<p>Read the original paper describing tabular foundation models, which can be found at <a href="https://www.nature.com/articles/s41586-024-08328-6" class="uri">https://www.nature.com/articles/s41586-024-08328-6</a>. (<a href="https://tabularfoundationmodels.com/">This book</a> may also be helpful, but take it with a grain of salt.) Briefly explain TabPFNs in your own words, explaining how they work and how they hope to navigate the various challenges associated with applying neural methods to arbitrary tabular data.</p>
+</section><section id="compare-10-points" class="level3" data-number="3.2"><h3 data-number="3.2" class="anchored" data-anchor-id="compare-10-points">
+<span class="header-section-number">3.2</span> Compare (10 Points)</h3>
+<p>Compare the performance of a TabPFN with the other models we have covered in this course on <em>at least two</em> data sets from prior assignments. Make sure to compare on:</p>
+<ol type="i">
+<li>Predictive accuracy</li>
+<li>Interpretability</li>
+<li>Computational costs</li>
+</ol></section></section><section id="q4" class="level2" data-number="4"><h2 data-number="4" class="anchored" data-anchor-id="q4">
+<span class="header-section-number">4</span> Fine Tuning Existing Models (15 points)</h2>
+<p>Training a complex neural network from scratch can be quite expensive, so it is common to use a public ‘base’ general-purpose model and fine-tune it for a particular task. The website HuggingFace (https://huggingface.co/models) makes many such base models available.</p>
+<p>There are two general approaches to fine-tuning:</p>
+<p>There are two common ways to adapt a pre-trained model:</p>
+<ul>
+<li><p>Feature Extraction (“Linear Probing”): Freeze the pre-trained backbone weights (everything except the last layer) and train only the newly added classification head. In this case, we are relying on the models pre-existing feature engineering capability and just training a new classifier using the existing engineering.</p></li>
+<li><p>Full Fine-Tuning: Allow all weights to be updated iteratively as in ‘normal’ model training. Here the pre-trained model essentially gives the training process a very good starting point from which we only need to make slight modifications, rather than starting completely from scratch. In this context, we typically use a <em>very small</em> learning rate so that the final fine-tuned model does not stray too far from the general purpose base model.</p></li>
+</ul>
+<p>To keep this CPU-friendly, we will use <code>prajjwal1/bert-tiny</code> (a compact 4.4M-parameter BERT model) on the <code>rotten_tomatoes</code> movie review sentiment dataset. This is a simple binary classificaiton task (good or bad review).</p>
+<p>This Python code may prove a useful starting point:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datasets <span class="im">import</span> load_dataset</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> AutoTokenizer, AutoModelForSequenceClassification</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load and subsample for fast CPU execution</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> load_dataset(<span class="st">"rotten_tomatoes"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>train_ds <span class="op">=</span> ds[<span class="st">"train"</span>].shuffle(seed<span class="op">=</span><span class="dv">3106</span>).select(<span class="bu">range</span>(<span class="dv">1000</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>test_ds  <span class="op">=</span> ds[<span class="st">"test"</span>].shuffle(seed<span class="op">=</span><span class="dv">3106</span>).select(<span class="bu">range</span>(<span class="dv">500</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>model_name <span class="op">=</span> <span class="st">"prajjwal1/bert-tiny"</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>tokenizer <span class="op">=</span> AutoTokenizer.from_pretrained(model_name)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tokenize(batch):</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tokenizer(batch[<span class="st">"text"</span>], truncation<span class="op">=</span><span class="va">True</span>, padding<span class="op">=</span><span class="va">True</span>, max_length<span class="op">=</span><span class="dv">64</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>train_tok <span class="op">=</span> train_ds.<span class="bu">map</span>(tokenize, batched<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>test_tok  <span class="op">=</span> test_ds.<span class="bu">map</span>(tokenize, batched<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> AutoModelForSequenceClassification.from_pretrained(model_name, num_labels<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Freeze the pre-trained backbone</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> model.bert.parameters():</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    p.requires_grad <span class="op">=</span> <span class="va">False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="acquire-basic-model-5-points" class="level3" data-number="4.1"><h3 data-number="4.1" class="anchored" data-anchor-id="acquire-basic-model-5-points">
+<span class="header-section-number">4.1</span> Acquire Basic Model (5 Points)</h3>
+<p>Download the basic <code>BERT-tiny</code> model and get it running on your computer. In the set-up above, it is intialize with an (essentially random) final layer. How does it perform on the classification task? Why is this expected?</p>
+</section><section id="fine-tune-and-analyze-results-5-points" class="level3" data-number="4.2"><h3 data-number="4.2" class="anchored" data-anchor-id="fine-tune-and-analyze-results-5-points">
+<span class="header-section-number">4.2</span> Fine-Tune and Analyze Results (5 Points)</h3>
+<p>Now fine-tune the model (adjusting only that final layer) and see what performance can be achieved. Make sure to use good data hygiene to ensure you do not overestimate the model’s performance.</p>
+</section><section id="interpretation-5-points" class="level3" data-number="4.3"><h3 data-number="4.3" class="anchored" data-anchor-id="interpretation-5-points">
+<span class="header-section-number">4.3</span> Interpretation (5 points)</h3>
+<p>Answer the following two questions:</p>
+<ul>
+<li><p>Why is training a linear head on top of a frozen pre-trained backbone so much faster and less prone to overfitting on 1,000 examples than training a neural network from scratch?</p></li>
+<li><p>Give a concrete example of a domain or task where a frozen general-purpose English backbone like <code>bert-tiny</code> would likely perform poorly, and briefly explain why.</p></li>
+</ul></section></section><section id="q5" class="level2" data-number="5"><h2 data-number="5" class="anchored" data-anchor-id="q5">
+<span class="header-section-number">5</span> Training (Small) Models from Scratch (15 points)</h2>
+<p>In this final question, you will train a very simple image model from scratch. Specifically, you will build classifiers for the <a href="https://en.wikipedia.org/wiki/Fashion-MNIST">Fashion-MNIST</a> data set, with the aim of identifying what type of clothing (pants, shirts, <em>etc</em>) appears in an image.</p>
+<p>We will specifically compare two different models:</p>
+<ul>
+<li>A basic neural network (multi-layer perceptron)</li>
+<li>A more modern convolution neural network which is designed to specifically take advantage of all we know about image data.</li>
+</ul>
+<p>This Python code will help you get started:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> DataLoader, Subset</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> datasets, transforms</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> transforms.ToTensor()</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>full_train <span class="op">=</span> datasets.FashionMNIST(root<span class="op">=</span><span class="st">"./data"</span>, train<span class="op">=</span><span class="va">True</span>, download<span class="op">=</span><span class="va">True</span>, transform<span class="op">=</span>transform)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>full_test  <span class="op">=</span> datasets.FashionMNIST(root<span class="op">=</span><span class="st">"./data"</span>, train<span class="op">=</span><span class="va">False</span>, download<span class="op">=</span><span class="va">True</span>, transform<span class="op">=</span>transform)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Use a smaller subset of the data to make things run faster. You should adjust</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># these numbers to be as large as possible, while keeping compute time reasonable</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>n_train <span class="op">=</span> <span class="dv">10000</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>n_test <span class="op">=</span> <span class="dv">2000</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">3106</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>train_idx <span class="op">=</span> torch.randperm(<span class="bu">len</span>(full_train), generator<span class="op">=</span>g)[:n_train]</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>test_idx  <span class="op">=</span> torch.randperm(<span class="bu">len</span>(full_test), generator<span class="op">=</span>g)[:n_test]</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>train_loader <span class="op">=</span> DataLoader(Subset(full_train, train_idx), batch_size<span class="op">=</span><span class="dv">64</span>, shuffle<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>test_loader  <span class="op">=</span> DataLoader(Subset(full_test, test_idx), batch_size<span class="op">=</span><span class="dv">256</span>, shuffle<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="training-an-mlp-5-points" class="level3" data-number="5.1"><h3 data-number="5.1" class="anchored" data-anchor-id="training-an-mlp-5-points">
+<span class="header-section-number">5.1</span> Training an MLP (5 Points)</h3>
+<p>Build and train a simple MLP from scratch that flattens each 28x28 image into a 784-element vector, passes it through two hidden layers with ReLU activations (<em>e.g.</em>, 784 -&gt; 128 -&gt; 64 -&gt; 10 but you can play around with the internal architecture), and outputs 10 class logits. Train it for 5 to 8 epochs (SGD cycles) using <code>CrossEntropyLoss</code> and <code>Adam</code>. Report:</p>
+<ul>
+<li>Total number of trainable parameters,</li>
+<li>Wall-clock training time,</li>
+<li>Training and test accuracy across epochs (a brief table or plot is fine), and</li>
+<li>Final out-of-sample test accuracy.</li>
+</ul>
+<p>Your favorite LLM will be helpful for putting the necessary pieces into place.</p>
+</section><section id="convolutional-neural-network-6-points" class="level3" data-number="5.2"><h3 data-number="5.2" class="anchored" data-anchor-id="convolutional-neural-network-6-points">
+<span class="header-section-number">5.2</span> Convolutional Neural Network (6 points)</h3>
+<p>Build and train a small CNN from scratch with at least two convolutional layers, <em>e.g.</em>,</p>
+<ul>
+<li>
+<code>Conv2d(1, 16, kernel_size=3, padding=1)</code> -&gt; <code>ReLU</code> -&gt; <code>MaxPool2d(2)</code>,</li>
+<li>followed by <code>Conv2d(16, 32, kernel_size=3, padding=1)</code> -&gt; <code>ReLU</code> -&gt; <code>MaxPool2d(2)</code>,</li>
+<li>then <code>Flatten</code> -&gt; <code>Linear</code> -&gt; <code>10</code>).</li>
+</ul>
+<p>Train it for the same number of epochs with the same optimizer and loss as the MLP in the previous step. Report:</p>
+<ul>
+<li>Total number of trainable parameters,</li>
+<li>Wall-clock training time, and</li>
+<li>Training and test accuracy across epochs (a brief table or plot is fine), and</li>
+<li>Final out-of-sample test accuracy.</li>
+</ul>
+<p>As before, use your favorite LLM to help with the coding details and feel free to play around with the specific architecture.</p>
+</section><section id="interpretation-4-points" class="level3" data-number="5.3"><h3 data-number="5.3" class="anchored" data-anchor-id="interpretation-4-points">
+<span class="header-section-number">5.3</span> Interpretation (4 points)</h3>
+<p>Answer the following two questions (2 points each):</p>
+<ul>
+<li>
+<p>Compare the MLP and CNN in terms of parameter count, wall-clock training time, and test accuracy.</p>
+<p>Why is the CNN able to achieve better performance with substantially fewer parameters? Explain in terms of weight sharing and spatial inductive bias.</p>
+</li>
+<li><p>Compute the confusion matrix on the test set for your CNN. Which pairs of clothing categories does the model confuse most often? Does this make intuitive sense given 28x28 grayscale images?</p></li>
 </ul>
 
 
-
-</main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+<ol>
+<li id="fn1"><p>All Problem Sets have an automatic ‘grace period’ over the weekend. Submissions before Monday morning will not be penalized. You do not need to request this grace period. See <a href="../syllabus.html">the Syllabus</a> for more details.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>At least, this is true for <em>academic</em> research. The research produced by for-profit entities is typically not shared openly (despite the name <strong>Open</strong>AI) with the broader ML community.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></div></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -541,4 +840,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/problem_sets/ps04.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/problem_sets/ps04.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/michaelweylandt/STAT3106/edit/main/problem_sets/ps04.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/blob/main/problem_sets/ps04.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/michaelweylandt/STAT3106/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
